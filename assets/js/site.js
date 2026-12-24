@@ -351,7 +351,6 @@
     initNav();
     initSearch();
     initReveal();
-    initParticles();
     initParallax();
     initPortals();
     initTabs();

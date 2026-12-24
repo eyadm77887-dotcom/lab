@@ -96,17 +96,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .skip-link:focus { transform: translate(-50%, 0); }
 
 /* ---------- Grain & ambient ---------- */
-.grain {
-  position: fixed; inset: 0; z-index: 3; pointer-events: none;
-  opacity: .05; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-}
-[data-theme="light"] .grain { opacity: .07; mix-blend-mode: multiply; }
-
-#particles {
-  position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .55;
-}
-
 /* ---------- Layout ---------- */
 .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
 .section { padding: clamp(64px, 9vw, 120px) 0; position: relative; }
@@ -760,7 +749,6 @@ p, li, .bio, .section-head p, .character p, .character__role, .quote p, .quote f
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
-  #particles { display: none; }
 }
 
 /* ---------- Language switch ---------- */
@@ -1068,91 +1056,35 @@ html.lang-en .character__name-en { display: block; }
 
 
 /* =========================================================
-   GLASS SURFACES — translucent panels, thin light edges
+   SIMPLE SURFACES — solid panels, no glass, no blur
    ========================================================= */
-:root {
-  --glass-bg: rgba(255, 255, 255, .045);
-  --glass-bg-2: rgba(255, 255, 255, .075);
-  --glass-edge: rgba(255, 255, 255, .13);
-  --glass-hi: rgba(255, 255, 255, .28);
-  --glass-blur: 10px;
-  --glass-shadow: 0 26px 60px -34px rgba(0, 0, 0, .9), 0 2px 12px -6px rgba(0, 0, 0, .55);
-}
-[data-theme="light"] {
-  --glass-bg: rgba(255, 255, 255, .5);
-  --glass-bg-2: rgba(255, 255, 255, .68);
-  --glass-edge: rgba(255, 255, 255, .9);
-  --glass-hi: rgba(255, 255, 255, 1);
-  --glass-shadow: 0 22px 50px -30px rgba(58, 44, 22, .42), 0 2px 10px -6px rgba(58, 44, 22, .18);
-}
-
 .notes, .path-card, .quiz__panel, .search__field {
-  background: var(--glass-bg);
-  border-color: var(--glass-edge);
-  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.18);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.18);
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
 }
-.notes { background: linear-gradient(180deg, var(--glass-bg-2), var(--glass-bg)); }
-.portal {
-  border-color: var(--glass-edge);
-  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
-}
-.portal::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .07), transparent 34%, transparent 66%, rgba(255, 255, 255, .03));
-}
+.portal { border-color: var(--line); box-shadow: var(--shadow); }
 .btn--ghost, .btn--quiet {
-  background: var(--glass-bg);
+  background: transparent;
   border-color: rgba(201, 166, 107, .38);
-  box-shadow: 0 14px 34px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .16);
+  box-shadow: none;
 }
 .btn--ghost { color: var(--gold-soft); }
-.btn--ghost:hover { background: var(--glass-bg-2); border-color: rgba(201, 166, 107, .62); }
-.nav { background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0)); }
+.btn--ghost:hover, .btn--quiet:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); border-color: rgba(201, 166, 107, .62); }
 .nav.is-stuck {
-  border-bottom-color: var(--glass-edge);
-  box-shadow: 0 20px 46px -34px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .07);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  background: var(--bg);
+  border-bottom-color: var(--line-soft);
+  box-shadow: 0 12px 30px -26px rgba(0, 0, 0, .85);
 }
 .search__field { border-radius: 999px; }
-.drawer, .search {
-  -webkit-backdrop-filter: blur(20px) saturate(1.15); backdrop-filter: blur(20px) saturate(1.15);
-}
-
-/* graceful fallback where backdrop-filter is missing */
-@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
-  .notes, .path-card, .quiz__panel, .search__field, .btn--ghost, .btn--quiet { background: var(--surface); border-color: var(--line); }
-  .nav.is-stuck { background: color-mix(in srgb, var(--bg) 94%, transparent); }
-}
+.drawer, .search { background: var(--bg-deep); }
 
 /* =========================================================
-   STATIC SCENE — no motion on the site; the glass stays
+   STATIC SCENE — no motion, no glass; the page stays still
    ========================================================= */
 
-/* still starfield: painted once, never animated */
-.hero::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  opacity: .42;
-  background-image:
-    radial-gradient(1.5px 1.5px at 8% 22%, rgba(255,255,255,.95), transparent 62%),
-    radial-gradient(1.2px 1.2px at 17% 64%, rgba(255,255,255,.75), transparent 62%),
-    radial-gradient(1.7px 1.7px at 26% 33%, rgba(255,255,255,.85), transparent 62%),
-    radial-gradient(1.1px 1.1px at 33% 78%, rgba(255,255,255,.6), transparent 62%),
-    radial-gradient(1.4px 1.4px at 41% 14%, rgba(255,255,255,.8), transparent 62%),
-    radial-gradient(1.2px 1.2px at 49% 52%, rgba(255,255,255,.7), transparent 62%),
-    radial-gradient(1.6px 1.6px at 57% 86%, rgba(255,255,255,.85), transparent 62%),
-    radial-gradient(1.1px 1.1px at 63% 27%, rgba(255,255,255,.65), transparent 62%),
-    radial-gradient(1.5px 1.5px at 71% 61%, rgba(255,255,255,.9), transparent 62%),
-    radial-gradient(1.2px 1.2px at 78% 19%, rgba(255,255,255,.7), transparent 62%),
-    radial-gradient(1.6px 1.6px at 85% 72%, rgba(255,255,255,.8), transparent 62%),
-    radial-gradient(1.1px 1.1px at 92% 41%, rgba(255,255,255,.6), transparent 62%),
-    radial-gradient(1.3px 1.3px at 96% 88%, rgba(255,255,255,.75), transparent 62%);
-}
-.hero__bg, .hero::after { will-change: transform; }  /* static, but kept on its own layer so scrolling never repaints it */
+.hero__bg { will-change: transform; }  /* static, kept on its own layer so scrolling never repaints it */
 .hero__scroll, .hero__scroll i { will-change: auto; }
-@media (max-width: 768px) { .hero::after, #particles { display: none; } }
 .hero__scroll i { animation: none; }
 .hero__content > *, .hero__cta .btn { animation: none; opacity: 1; translate: none; clip-path: none; }
 .reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; }
@@ -1165,23 +1097,6 @@ html.lang-en .character__name-en { display: block; }
   .portal__bg--hayth, .world-hero__bg--hayth { background-image: url('../img/world-hayth-sm.jpg') !important; }
   .portal__bg--lost,  .world-hero__bg--lost  { background-image: url('../img/world-lost-sm.jpg') !important; }
   .portal__bg--matha, .world-hero__bg--matha { background-image: url('../img/world-matha-sm.jpg') !important; }
-}
-
-/* phones: glass without the blur — no backdrop-filter paint, still stars */
-@media (max-width: 768px) {
-  .notes, .path-card, .quiz__panel, .search__field, .path-card__opt, .toast, .awaken__label {
-    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-    background: color-mix(in srgb, var(--surface) 86%, transparent);
-    border-color: var(--glass-edge);
-    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
-  }
-  .nav.is-stuck, .drawer, .search {
-    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-    background: color-mix(in srgb, var(--bg) 96%, transparent);
-    border-bottom-color: var(--glass-edge);
-  }
-  .grain { display: none; }
-  .hero__title { filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1371,7 +1286,7 @@ body.page-enc main {
     margin: 14px 16px 12px; order: 1;
     position: sticky; top: calc(var(--nav-h) + 10px); z-index: 60;
     padding: 12px 16px;
-    border: 1px solid var(--glass-edge); border-radius: 999px;
+    border: 1px solid var(--line); border-radius: 999px;
     background: var(--surface); color: var(--text);
     box-shadow: 0 12px 26px -18px rgba(0, 0, 0, .95);
     font-family: var(--font-ar); font-size: .96rem;
