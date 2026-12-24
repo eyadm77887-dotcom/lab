@@ -278,7 +278,7 @@ p, li, .bio, .section-head p, .character p, .character__role, .quote p, .quote f
 }
 .hero__scroll i {
   display: block; width: 1px; height: 46px; background: linear-gradient(180deg, transparent, var(--gold));
-  animation: scrollCue 2.4s var(--ease) infinite;
+  opacity: .7;
 }
 @keyframes scrollCue { 0%, 100% { opacity: .25; transform: scaleY(.6); } 50% { opacity: 1; transform: scaleY(1); } }
 
@@ -705,7 +705,7 @@ p, li, .bio, .section-head p, .character p, .character__role, .quote p, .quote f
 .toast.is-on { opacity: 1; transform: none; }
 
 /* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal { opacity: 1; transform: none; }
 .reveal.is-in { opacity: 1; transform: none; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
@@ -1128,13 +1128,13 @@ html.lang-en .character__name-en { display: block; }
 }
 
 /* =========================================================
-   MOTION — the hero comes alive on load
+   STATIC SCENE — no motion on the site; the glass stays
    ========================================================= */
 
-/* faint starfield that drifts and breathes */
+/* still starfield: painted once, never animated */
 .hero::after {
-  content: ""; position: absolute; inset: -10% -4% 0; z-index: -1; pointer-events: none;
-  opacity: .5;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  opacity: .42;
   background-image:
     radial-gradient(1.5px 1.5px at 8% 22%, rgba(255,255,255,.95), transparent 62%),
     radial-gradient(1.2px 1.2px at 17% 64%, rgba(255,255,255,.75), transparent 62%),
@@ -1149,58 +1149,24 @@ html.lang-en .character__name-en { display: block; }
     radial-gradient(1.6px 1.6px at 85% 72%, rgba(255,255,255,.8), transparent 62%),
     radial-gradient(1.1px 1.1px at 92% 41%, rgba(255,255,255,.6), transparent 62%),
     radial-gradient(1.3px 1.3px at 96% 88%, rgba(255,255,255,.75), transparent 62%);
-  animation: starDrift 46s linear infinite, starTwinkle 9s ease-in-out infinite alternate;
-  will-change: transform, opacity;
 }
-@keyframes starDrift { from { translate: 0 0; } to { translate: 0 -160px; } }
-@keyframes starTwinkle { from { opacity: .34; } to { opacity: .62; } }
+.hero__bg, .hero::after { will-change: transform; }  /* static, but kept on its own layer so scrolling never repaints it */
+.hero__scroll, .hero__scroll i { will-change: auto; }
+@media (max-width: 768px) { .hero::after, #particles { display: none; } }
+.hero__scroll i { animation: none; }
+.hero__content > *, .hero__cta .btn { animation: none; opacity: 1; translate: none; clip-path: none; }
+.reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; }
 
-/* very slow zoom on the hero photo (separate from the JS scroll parallax) */
-.hero__bg { animation: heroZoom 32s ease-in-out infinite alternate; }
-@keyframes heroZoom { from { scale: 1.04; } to { scale: 1.12; } }
-
-/* staged entrance: eyebrow, title, latin, rule, tagline, buttons */
-.hero__content > * { animation: heroRise 1s var(--ease) both; }
-.hero__content > .eyebrow      { animation-delay: .08s; }
-.hero__content > .hero__title  { animation: heroTitleIn 1.15s var(--ease) both; animation-delay: .16s; }
-.hero__content > .hero__latin  { animation-delay: .42s; }
-.hero__content > .hero__rule   { animation-delay: .52s; }
-.hero__content > .hero__tagline{ animation-delay: .60s; }
-.hero__content > .hero__cta    { animation-delay: .74s; }
-.hero__cta .btn { animation: heroRise .85s var(--ease) both; }
-.hero__cta .btn:nth-child(1) { animation-delay: .80s; }
-.hero__cta .btn:nth-child(2) { animation-delay: .94s; }
-
-@keyframes heroRise {
-  from { opacity: 0; translate: 0 20px; }
-  to   { opacity: 1; translate: 0 0; }
-}
-@keyframes heroTitleIn {
-  from { opacity: 0; translate: 0 26px; }
-  to   { opacity: 1; translate: 0 0; }
-}
-
-/* the scroll cue breathes */
-.hero__scroll { animation: cueFloat 3.6s ease-in-out infinite; }
-@keyframes cueFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-
-/* phones: glass without the blur, still stars, no per-frame paint */
+/* phones pull the small background art instead of the full-size originals */
 @media (max-width: 768px) {
-  .notes, .path-card, .quiz__panel, .search__field, .path-card__opt, .toast, .awaken__label {
-    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-    background: color-mix(in srgb, var(--surface) 86%, transparent);
-  }
-  .nav.is-stuck, .drawer, .search {
-    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-    background: color-mix(in srgb, var(--bg) 96%, transparent);
-  }
-  .hero::after { animation: none !important; opacity: .42; will-change: auto; translate: 0 -40px; }
-  .hero__title { filter: none; }
-  .grain { display: none; }
+  .hero__bg { background-image: url('../img/hero-bg-sm.jpg') !important; }
+  .path-sec__bg { background-image: url('../img/path-bg-sm.jpg') !important; }
+  .about-hero__bg { background-image: url('../img/about-bg-sm.jpg') !important; }
+  .portal__bg--hayth, .world-hero__bg--hayth { background-image: url('../img/world-hayth-sm.jpg') !important; }
+  .portal__bg--lost,  .world-hero__bg--lost  { background-image: url('../img/world-lost-sm.jpg') !important; }
+  .portal__bg--matha, .world-hero__bg--matha { background-image: url('../img/world-matha-sm.jpg') !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__bg, .hero::after, .hero__scroll,
-  .hero__content > *, .hero__cta .btn { animation: none !important; }
-  .hero__content > *, .hero__cta .btn { opacity: 1; translate: none; clip-path: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
 }

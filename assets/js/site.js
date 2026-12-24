@@ -176,7 +176,7 @@
         a: Math.random() * .5 + .12
       }));
     }
-    function tick() {
+    function tick(once) {
       if (!visible) { raf = requestAnimationFrame(tick); return; }
       ctx.clearRect(0, 0, w, h);
       for (const d of dots) {
@@ -188,15 +188,16 @@
         ctx.fillStyle = "rgba(214,186,132," + d.a + ")";
         ctx.fill();
       }
-      raf = requestAnimationFrame(tick);
+      if (!once) raf = requestAnimationFrame(tick);
     }
     document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
-    size(); tick();
+    size(); tick(true); // drawn once, no animation loop
     let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(size, 180); });
   }
 
   /* ---------------- hero parallax ---------------- */
   function initParallax() {
+    return; // motion removed by request: the hero photo stays still
     const bg = $(".hero__bg");
     if (!bg || reduce) return;
     let y = 0, ticking = false;
