@@ -1,0 +1,255 @@
+/* =========================================================
+   موسوعة الشخصيات — سلوك الصفحة
+   القائمة + البحث + فهرس الحروف + البورتريه + التابات
+   البيانات كلها من assets/js/characters.js (مصفوفة واحدة).
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var DATA = window.EYAD_CHARACTERS || [];
+  if (!DATA.length) return;
+
+  var DIR = "assets/img/characters/";
+  var LETTERS = ["ا", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ي"];
+  var MOBILE = 980;
+
+  var listEl = document.getElementById("enc-names");
+  var lettersEl = document.getElementById("enc-letters");
+  var portraitEl = document.getElementById("enc-portrait");
+  var detailEl = document.getElementById("enc-detail");
+  var qEl = document.getElementById("enc-q");
+  var encEl = document.getElementById("enc");
+  var pickerEl = document.getElementById("enc-picker-name");
+  var backdrop = encEl ? encEl.querySelector(".enc__backdrop") : null;
+  if (!listEl || !portraitEl || !detailEl) return;
+
+  var byId = {};
+  DATA.forEach(function (c) { byId[c.id] = c; });
+
+  var current = null;
+  var query = "";
+
+  /* ---------- helpers ---------- */
+  function norm(s) {
+    return String(s || "")
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .trim();
+  }
+  function initial(name) {
+    var c = norm(name).charAt(0);
+    return LETTERS.indexOf(c) > -1 ? c : "#";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function relabel() {
+    if (window.EYADi18n) window.EYADi18n.apply();
+  }
+  function isMobile() { return window.innerWidth <= MOBILE; }
+
+  /* ---------- letter rail ---------- */
+  function renderLetters() {
+    var have = {};
+    DATA.forEach(function (c) { have[initial(c.name)] = true; });
+    lettersEl.innerHTML = LETTERS.map(function (l) {
+      var on = !!have[l];
+      return '<button type="button" class="enc__letter' + (on ? " is-on" : "") + '" data-letter="' + l + '"' +
+        (on ? "" : " disabled") + ">" + l + "</button>";
+    }).join("");
+  }
+
+  /* ---------- names list ---------- */
+  function renderList() {
+    var q = norm(query);
+    var items = DATA.filter(function (c) {
+      if (!q) return true;
+      return norm(c.name).indexOf(q) > -1 || norm(c.tag).indexOf(q) > -1;
+    });
+
+    if (!items.length) {
+      listEl.innerHTML = '<p class="enc__empty">لا توجد شخصية بهذا الاسم.</p>';
+      return;
+    }
+
+    var order = {}, groups = [];
+    items.forEach(function (c) {
+      var k = initial(c.name);
+      if (!order[k]) { order[k] = { key: k, items: [] }; groups.push(order[k]); }
+      order[k].items.push(c);
+    });
+    groups.sort(function (a, b) { return LETTERS.indexOf(a.key) - LETTERS.indexOf(b.key); });
+
+    var html = "";
+    groups.forEach(function (g) {
+      html += '<div class="enc__group" data-group="' + g.key + '">' +
+        '<div class="enc__group-h">' + g.key + "</div>";
+      g.items.forEach(function (c) {
+        html += '<button type="button" class="enc__item' + (current && current.id === c.id ? " is-active" : "") +
+          '" data-id="' + c.id + '"><b>' + esc(c.name) + "</b><span>" + esc(c.tag) + "</span></button>";
+      });
+      html += "</div>";
+    });
+    listEl.innerHTML = html;
+  }
+
+  function markActive() {
+    Array.prototype.forEach.call(listEl.querySelectorAll(".enc__item"), function (b) {
+      b.classList.toggle("is-active", !!current && b.getAttribute("data-id") === current.id);
+    });
+  }
+
+  /* ---------- portrait ---------- */
+  function renderPortrait(c) {
+    var hasImg = !!c.img;
+    var html = '<div class="enc__frame' + (hasImg ? "" : " is-missing") + '">';
+    if (hasImg) {
+      html += '<img src="' + DIR + c.img + '"' +
+        ' srcset="' + DIR + c.img.replace(/\.jpg$/i, "-sm.jpg") + " 480w, " + DIR + c.img + ' 800w"' +
+        ' sizes="(max-width: 980px) 92vw, 440px" width="800" height="1067"' +
+        ' alt="بورتريه ' + esc(c.name) + '" loading="lazy" decoding="async">';
+    }
+    html += '<div class="enc__soon"><i></i><span>قريبًا</span><small>صورة الشخصية</small></div>';
+    html += "</div>";
+    portraitEl.innerHTML = html;
+
+    var img = portraitEl.querySelector("img");
+    if (img) {
+      img.addEventListener("error", function () {
+        var frame = img.parentNode;
+        if (frame) frame.classList.add("is-missing");
+        img.remove();
+      });
+    }
+  }
+
+  /* ---------- detail ---------- */
+  function renderDetail(c) {
+    var attrs = [["الرواية", c.bookTitle], ["الدور", c.tag], ["التصنيف", c.genre]];
+    if (c.job) attrs.push(["المهنة", c.job]);
+
+    detailEl.innerHTML =
+      '<div class="enc__head">' +
+        '<h2 class="enc__name">' + esc(c.name) + "</h2>" +
+        '<p class="enc__tag">' + esc(c.tag) + "</p>" +
+        '<p class="enc__book">من رواية «' + esc(c.bookTitle) + "»</p>" +
+      "</div>" +
+      '<div class="tabs" role="tablist" aria-label="تبويبات الشخصية">' +
+        '<button class="tab" type="button" role="tab" id="enc-t-about" aria-controls="enc-p-about" aria-selected="true" data-enc-tab="about">نبذة</button>' +
+        '<button class="tab" type="button" role="tab" id="enc-t-detail" aria-controls="enc-p-detail" aria-selected="false" data-enc-tab="detail">تفاصيل</button>' +
+      "</div>" +
+      '<div class="enc__panel" id="enc-p-about" role="tabpanel" aria-labelledby="enc-t-about">' +
+        '<dl class="enc__attrs">' +
+          attrs.map(function (a) {
+            return '<div class="enc__attr"><dt>' + a[0] + "</dt><dd>" + esc(a[1]) + "</dd></div>";
+          }).join("") +
+        "</dl>" +
+        '<p class="enc__bio">' + esc(c.role) + "</p>" +
+      "</div>" +
+      '<div class="enc__panel" id="enc-p-detail" role="tabpanel" aria-labelledby="enc-t-detail" hidden>' +
+        '<p class="enc__label">الوصف البصري</p>' +
+        '<p class="enc__bio">' + esc(c.portrait) + "</p>" +
+        '<a class="btn btn--quiet btn--sm enc__world" href="world-' + c.book + '.html">صفحة العالم</a>' +
+      "</div>";
+
+    bindTabs();
+  }
+
+  function bindTabs() {
+    var tabs = detailEl.querySelectorAll("[data-enc-tab]");
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.addEventListener("click", function () {
+        var key = tab.getAttribute("data-enc-tab");
+        Array.prototype.forEach.call(tabs, function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          var panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+        relabel();
+      });
+    });
+  }
+
+  function scrollActiveIntoView() {
+    var active = listEl.querySelector(".enc__item.is-active");
+    if (!active) return;
+    var box = listEl.getBoundingClientRect();
+    var r = active.getBoundingClientRect();
+    if (r.top < box.top + 8) listEl.scrollTop -= (box.top + 8 - r.top);
+    else if (r.bottom > box.bottom - 8) listEl.scrollTop += (r.bottom - box.bottom + 8);
+  }
+
+  /* ---------- selection ---------- */
+  function select(id, opts) {
+    var c = byId[id] || DATA[0];
+    current = c;
+    renderPortrait(c);
+    renderDetail(c);
+    markActive();
+    if (pickerEl) pickerEl.textContent = c.name;
+    if (!opts || opts.hash !== false) {
+      try { history.replaceState(null, "", "#" + c.id); } catch (e) {}
+    }
+    if (isMobile()) closeList();
+    relabel();
+    scrollActiveIntoView();
+  }
+
+  /* ---------- list drawer (mobile) ---------- */
+  function openList() {
+    if (!encEl) return;
+    encEl.classList.add("is-list-open");
+    if (backdrop) backdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (qEl) setTimeout(function () { qEl.focus(); }, 120);
+  }
+  function closeList() {
+    if (!encEl) return;
+    encEl.classList.remove("is-list-open");
+    if (backdrop) backdrop.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- events ---------- */
+  listEl.addEventListener("click", function (e) {
+    var item = e.target.closest(".enc__item");
+    if (item) select(item.getAttribute("data-id"));
+  });
+
+  lettersEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".enc__letter");
+    if (!b || b.disabled) return;
+    var group = listEl.querySelector('[data-group="' + b.getAttribute("data-letter") + '"]');
+    if (!group) return;
+    listEl.scrollTop += group.getBoundingClientRect().top - listEl.getBoundingClientRect().top - 4;
+  });
+
+  if (qEl) {
+    qEl.addEventListener("input", function () {
+      query = qEl.value;
+      renderList();
+      relabel();
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-list-open]"), function (b) {
+    b.addEventListener("click", openList);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-list-close]"), function (b) {
+    b.addEventListener("click", closeList);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeList();
+  });
+
+  /* ---------- boot ---------- */
+  renderLetters();
+  renderList();
+  var start = (location.hash || "").replace("#", "");
+  select(byId[start] ? start : DATA[0].id, { hash: false });
+})();

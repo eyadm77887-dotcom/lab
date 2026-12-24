@@ -95,6 +95,10 @@
       b.quotes.forEach(q => idx.push({ t: q.text.slice(0, 90), s: q.ref + " — " + lb.title, u: b.world + "#quotes", k: T("اقتباس") }));
       b.chapters.forEach(c => idx.push({ t: c.title, s: T("فصل") + " " + c.n + " — " + lb.title, u: "reader.html?book=" + b.id + "&page=" + c.page, k: T("فصل") }));
     });
+    if (window.EYAD_CHARACTERS) {
+      window.EYAD_CHARACTERS.forEach(c => idx.push({ t: c.name, s: c.tag + " — " + c.bookTitle, u: "characters.html#" + c.id, k: T("شخصية") }));
+      idx.push({ t: T("الشخصيات"), s: T("موسوعة الشخصيات"), u: "characters.html", k: T("صفحة") });
+    }
     idx.push({ t: "عن المؤلف", s: D.brand.role + " — سيرة قصيرة وفلسفة إبداعية", u: "about.html", k: "صفحة" });
     idx.push({ t: "المكتبة", s: "كل الأعمال وتقدّم القراءة", u: "library.html", k: "صفحة" });
     idx.push({ t: "الرئيسية", s: D.brand.tagline, u: "index.html", k: "صفحة" });
