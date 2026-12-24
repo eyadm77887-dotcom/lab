@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/Wingx-Arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="page-enc">
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 <div class="grain" aria-hidden="true"></div>
 <canvas id="particles" aria-hidden="true"></canvas>
@@ -70,75 +70,37 @@
     <div class="search__results"></div>
   </div>
 </div>
+
 <main id="main">
-  <section class="section enc-sec">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">الموسوعة</span>
-        <h2>موسوعة الشخصيات</h2>
-        <p>اثنتان وثلاثون شخصية من العوالم الثلاثة، والأسماء كما وردت في الكتب. اختر اسمًا من القائمة لتقرأ نبذته ووصفه البصري.</p>
+  <div class="enc" id="enc">
+    <aside class="enc__list" id="enc-list" aria-label="قائمة الشخصيات">
+      <div class="enc__bar">
+        <h1 class="enc__title">الشخصيات <span class="enc__count" id="enc-count">32</span></h1>
+        <div class="enc__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" id="enc-q" placeholder="ابحث بالاسم…" aria-label="ابحث باسم الشخصية" autocomplete="off">
+          <button class="icon-btn enc__close" type="button" data-list-close aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
       </div>
-
-      <button class="enc__picker" type="button" data-list-open aria-label="اختر شخصية">
-        <span class="enc__picker-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
-        <span class="enc__picker-n" id="enc-picker-name">إيريم</span>
-        <span class="enc__picker-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg></span>
-      </button>
-
-      <div class="enc" id="enc">
-        <div class="enc__backdrop" data-list-close hidden></div>
-
-        <aside class="enc__list" id="enc-list" aria-label="قائمة الشخصيات">
-          <div class="enc__list-head">
-            <div class="enc__search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-              <input type="search" id="enc-q" placeholder="ابحث بالاسم…" aria-label="ابحث باسم الشخصية" autocomplete="off">
-            </div>
-            <button class="icon-btn enc__close" type="button" data-list-close aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-          </div>
-          <div class="enc__letters" id="enc-letters" role="group" aria-label="فهرس الحروف"></div>
-          <div class="enc__names" id="enc-names"></div>
-        </aside>
-
-        <figure class="enc__portrait" id="enc-portrait"></figure>
-
-        <div class="enc__detail" id="enc-detail"></div>
+      <div class="enc__body">
+        <div class="enc__names" id="enc-names"></div>
+        <div class="enc__letters" id="enc-letters" role="group" aria-label="فهرس الحروف"></div>
       </div>
-    </div>
-  </section>
-</main>
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
-        <p data-brand="intro">موقع واحد يجمع ثلاثة عوالم.</p>
-        <p class="latin" style="opacity:.7">EYAD'S UNIVERSE</p>
-      </div>
-      <div>
-        <h4>العوالم</h4>
-        <ul>
-          <li><a href="world-hayth.html">حيث لا نصل</a></li>
-          <li><a href="world-lost.html">Lost Horizon</a></li>
-          <li><a href="world-matha.html">ماذا تنتظر؟</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>الموقع</h4>
-        <ul>
-          <li><a href="library.html">المكتبة</a></li>
-          <li><a href="characters.html">الشخصيات</a></li>
-          <li><a href="about.html">عن المؤلف</a></li>
-          <li><a href="reader.html?book=hayth">القارئ</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span>© <span id="year">2026</span> <span data-brand="name">إياد</span> — جميع الحقوق محفوظة.</span>
-      <span>صُمّم هذا الموقع ليجمع الأعمال في مكان واحد.</span>
-    </div>
+    </aside>
+
+    <button class="enc__picker" type="button" data-list-open aria-label="اختر شخصية">
+      <span class="enc__picker-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+      <span class="enc__picker-n" id="enc-picker-name">إيريم</span>
+      <span class="enc__picker-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+
+    <figure class="enc__portrait" id="enc-portrait"></figure>
+
+    <section class="enc__detail" id="enc-detail"></section>
   </div>
-</footer>
+  <div class="enc__backdrop" data-list-close hidden></div>
+</main>
+
 <script src="assets/js/data.js"></script>
 <script src="assets/js/characters.js"></script>
 <script src="assets/js/site.js"></script>

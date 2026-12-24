@@ -1,6 +1,7 @@
 /* =========================================================
    موسوعة الشخصيات — سلوك الصفحة
-   القائمة + البحث + فهرس الحروف + البورتريه + التابات
+   شاشة واحدة بثلاثة أعمدة: القائمة (يمين) + البورتريه (وسط)
+   + البيانات (شمال). كل عمود بيسكرول لوحده.
    البيانات كلها من assets/js/characters.js (مصفوفة واحدة).
    ========================================================= */
 (function () {
@@ -18,9 +19,10 @@
   var portraitEl = document.getElementById("enc-portrait");
   var detailEl = document.getElementById("enc-detail");
   var qEl = document.getElementById("enc-q");
+  var countEl = document.getElementById("enc-count");
   var encEl = document.getElementById("enc");
   var pickerEl = document.getElementById("enc-picker-name");
-  var backdrop = encEl ? encEl.querySelector(".enc__backdrop") : null;
+  var backdrop = document.querySelector(".enc__backdrop");
   if (!listEl || !portraitEl || !detailEl) return;
 
   var byId = {};
@@ -51,6 +53,7 @@
     if (window.EYADi18n) window.EYADi18n.apply();
   }
   function isMobile() { return window.innerWidth <= MOBILE; }
+  function thumbOf(file) { return DIR + file.replace(/\.jpg$/i, "-thumb.jpg"); }
 
   /* ---------- letter rail ---------- */
   function renderLetters() {
@@ -68,8 +71,10 @@
     var q = norm(query);
     var items = DATA.filter(function (c) {
       if (!q) return true;
-      return norm(c.name).indexOf(q) > -1 || norm(c.tag).indexOf(q) > -1;
+      return norm(c.name).indexOf(q) > -1 || norm(c.tag).indexOf(q) > -1 || norm(c.bookTitle).indexOf(q) > -1;
     });
+
+    if (countEl) countEl.textContent = String(items.length);
 
     if (!items.length) {
       listEl.innerHTML = '<p class="enc__empty">لا توجد شخصية بهذا الاسم.</p>';
@@ -89,16 +94,32 @@
       html += '<div class="enc__group" data-group="' + g.key + '">' +
         '<div class="enc__group-h">' + g.key + "</div>";
       g.items.forEach(function (c) {
-        html += '<button type="button" class="enc__item' + (current && current.id === c.id ? " is-active" : "") +
-          '" data-id="' + c.id + '"><b>' + esc(c.name) + "</b><span>" + esc(c.tag) + "</span></button>";
+        var av = c.img
+          ? '<span class="enc-row__av"><img src="' + thumbOf(c.img) + '" alt="" width="44" height="44" loading="lazy" decoding="async"></span>'
+          : '<span class="enc-row__av enc-row__av--l">' + esc(initial(c.name)) + "</span>";
+        html += '<button type="button" class="enc-row' + (current && current.id === c.id ? " is-active" : "") +
+          '" data-id="' + c.id + '">' + av +
+          '<span class="enc-row__txt"><b>' + esc(c.name) + "</b><i>" + esc(c.bookTitle) + " · " + esc(c.tag) + "</i></span>" +
+          "</button>";
       });
       html += "</div>";
     });
     listEl.innerHTML = html;
+
+    /* a missing thumbnail falls back to the initial circle */
+    Array.prototype.forEach.call(listEl.querySelectorAll(".enc-row__av img"), function (img) {
+      img.addEventListener("error", function () {
+        var c = byId[img.closest(".enc-row").getAttribute("data-id")];
+        var span = document.createElement("span");
+        span.className = "enc-row__av enc-row__av--l";
+        span.textContent = c ? initial(c.name) : "";
+        img.parentNode.replaceWith(span);
+      });
+    });
   }
 
   function markActive() {
-    Array.prototype.forEach.call(listEl.querySelectorAll(".enc__item"), function (b) {
+    Array.prototype.forEach.call(listEl.querySelectorAll(".enc-row"), function (b) {
       b.classList.toggle("is-active", !!current && b.getAttribute("data-id") === current.id);
     });
   }
@@ -110,10 +131,10 @@
     if (hasImg) {
       html += '<img src="' + DIR + c.img + '"' +
         ' srcset="' + DIR + c.img.replace(/\.jpg$/i, "-sm.jpg") + " 480w, " + DIR + c.img + ' 800w"' +
-        ' sizes="(max-width: 980px) 92vw, 440px" width="800" height="1067"' +
+        ' sizes="(max-width: 980px) 100vw, 46vw" width="800" height="1067"' +
         ' alt="بورتريه ' + esc(c.name) + '" loading="lazy" decoding="async">';
     }
-    html += '<div class="enc__soon"><i></i><span>قريبًا</span><small>صورة الشخصية</small></div>';
+    html += '<div class="enc__soon"><i></i><span>قريبًا</span><small>' + esc(c.name) + "</small></div>";
     html += "</div>";
     portraitEl.innerHTML = html;
 
@@ -130,13 +151,11 @@
   /* ---------- detail ---------- */
   function renderDetail(c) {
     var attrs = [["الرواية", c.bookTitle], ["الدور", c.tag], ["التصنيف", c.genre]];
-    if (c.job) attrs.push(["المهنة", c.job]);
 
     detailEl.innerHTML =
       '<div class="enc__head">' +
         '<h2 class="enc__name">' + esc(c.name) + "</h2>" +
-        '<p class="enc__tag">' + esc(c.tag) + "</p>" +
-        '<p class="enc__book">من رواية «' + esc(c.bookTitle) + "»</p>" +
+        '<p class="enc__sub">' + esc(c.tag) + " · " + esc(c.bookTitle) + "</p>" +
       "</div>" +
       '<div class="tabs" role="tablist" aria-label="تبويبات الشخصية">' +
         '<button class="tab" type="button" role="tab" id="enc-t-about" aria-controls="enc-p-about" aria-selected="true" data-enc-tab="about">نبذة</button>' +
@@ -163,7 +182,6 @@
     var tabs = detailEl.querySelectorAll("[data-enc-tab]");
     Array.prototype.forEach.call(tabs, function (tab) {
       tab.addEventListener("click", function () {
-        var key = tab.getAttribute("data-enc-tab");
         Array.prototype.forEach.call(tabs, function (t) {
           var on = t === tab;
           t.setAttribute("aria-selected", String(on));
@@ -175,8 +193,9 @@
     });
   }
 
+  /* ---------- selection ---------- */
   function scrollActiveIntoView() {
-    var active = listEl.querySelector(".enc__item.is-active");
+    var active = listEl.querySelector(".enc-row.is-active");
     if (!active) return;
     var box = listEl.getBoundingClientRect();
     var r = active.getBoundingClientRect();
@@ -184,7 +203,6 @@
     else if (r.bottom > box.bottom - 8) listEl.scrollTop += (r.bottom - box.bottom + 8);
   }
 
-  /* ---------- selection ---------- */
   function select(id, opts) {
     var c = byId[id] || DATA[0];
     current = c;
@@ -198,6 +216,7 @@
     if (isMobile()) closeList();
     relabel();
     scrollActiveIntoView();
+    if (detailEl.scrollTop) detailEl.scrollTop = 0;
   }
 
   /* ---------- list drawer (mobile) ---------- */
@@ -217,7 +236,7 @@
 
   /* ---------- events ---------- */
   listEl.addEventListener("click", function (e) {
-    var item = e.target.closest(".enc__item");
+    var item = e.target.closest(".enc-row");
     if (item) select(item.getAttribute("data-id"));
   });
 
