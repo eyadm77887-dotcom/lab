@@ -1250,16 +1250,16 @@ body.page-enc main {
 
 /* the vertical letter rail sits on the inner edge, beside the text */
 .enc__letters {
-  flex: none; width: 22px; overflow-y: auto; padding: 8px 0 14px;
+  flex: none; width: 26px; overflow-y: auto; overflow-x: hidden; padding: 8px 0 14px;
   display: flex; flex-direction: column; align-items: center; gap: 0;
   border-inline-start: 1px solid var(--line-soft);
-  scrollbar-width: none;
+  scrollbar-width: none; overscroll-behavior: contain;
 }
 .enc__letters::-webkit-scrollbar { display: none; }
 .enc__letter {
-  width: 20px; height: 19px; display: grid; place-items: center;
-  border-radius: 5px; border: 0; background: none;
-  font-size: .66rem; line-height: 1; color: var(--muted);
+  flex: none; width: 24px; height: 20px; padding: 0; display: grid; place-items: center;
+  border-radius: 5px; border: 0; background: none; overflow: visible;
+  font-size: .68rem; line-height: 1; color: var(--muted);
   transition: color .18s, background .18s;
 }
 .enc__letter.is-on { color: var(--text); opacity: .88; }
@@ -1399,14 +1399,16 @@ body.page-enc main {
   }
   .enc.is-list-open .enc__list { transform: none; visibility: visible; }
   .enc__close { display: inline-grid; position: static; flex: none; }
-  .enc__bar { padding: 12px 14px 10px; }
+  .enc__bar { padding: 22px 14px 10px; }
+  .enc__title { line-height: 1.45; }
+  .enc__list { padding-top: max(10px, env(safe-area-inset-top)); }
   .enc__search input { padding-inline-end: 12px; }
   .enc.is-list-open .enc__backdrop {
     display: block; position: fixed; inset: 0; z-index: 125;
     background: rgba(3, 5, 9, .62); border: 0;
   }
-  .enc__letters { width: 24px; }
-  .enc__letter { height: 21px; font-size: .7rem; }
+  .enc__letters { width: 28px; padding: 6px 0 10px; }
+  .enc__letter { width: 26px; height: 22px; font-size: .7rem; }
 }
 
 html[dir="ltr"] { --enc-off: -100%; }
