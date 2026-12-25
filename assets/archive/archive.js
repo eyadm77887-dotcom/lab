@@ -329,7 +329,7 @@
     if (!stage) return;
     var token = ++swapToken;
     stage.style.setProperty("--cc", c.color);
-    stage.style.setProperty("--art-img", 'url("/' + c.image + '")');
+    stage.style.setProperty("--art-img", 'url("' + c.image + '")');
     var img = stage.querySelector(".arch-stage__art img");
     var emblem = stage.querySelector(".arch-stage__emblem");
     var next = new Image();
@@ -415,7 +415,7 @@
 
     ROOT.innerHTML =
       '<article class="arch-profile" style="--cc:' + c.color + '">' +
-        '<header class="arch-hero" style="--hero-img:url(&quot;/' + c.image + '&quot;)">' +
+        '<header class="arch-hero" style="--hero-img:url(&quot;' + c.image + '&quot;)">' +
           '<img class="arch-hero__bg" data-cid="' + c.id + '" src="' + artSrc(c) + '" srcset="' + artSet(c) + '"' +
             ' sizes="(max-width: 899px) 100vw, 62vw"' + artDims(c) +
             ' alt="بورتريه ' + esc(c.name) + '" fetchpriority="high" decoding="async">' +
