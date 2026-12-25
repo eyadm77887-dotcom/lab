@@ -202,81 +202,164 @@
   }
 
   /* ---------------- 02 المختار ---------------- */
+  /* ألوان كل رواية: ذهبي عتيق + حبر غامق، ولكل رواية لوحتها */
+  var CAST_THEME = {
+    matha: { bg: "#100C0B", bg2: "#241614", ring: "#E2C69C", accent: "#C08A5A" },
+    lost:  { bg: "#0F0B06", bg2: "#241A0B", ring: "#E3C98F", accent: "#C9A227" },
+    hayth: { bg: "#06080D", bg2: "#0E1526", ring: "#D9BC7E", accent: "#C9A227" }
+  };
+
+  function castDust(n) {
+    var out = "";
+    for (var i = 0; i < n; i++) {
+      var x = (i * 37 + 11) % 100, y = (i * 61 + 13) % 100;
+      var dur = 11 + (i % 6) * 3, del = -(i % 9) * 1.7, sz = 1 + (i % 3) * .7;
+      out += '<i style="left:' + x + '%;top:' + y + '%;animation-duration:' + dur + 's;' +
+        'animation-delay:' + del + 's;width:' + sz + 'px;height:' + sz + 'px"></i>';
+    }
+    return out;
+  }
+
+  function castNovel() {
+    var last = lsGet("arch:cast-novel");
+    return byId && DATA && DATA.novels.some(function (n) { return n.id === last; }) ? last : "hayth";
+  }
+
+  var ORN = '<svg class="arch-cast__orn" width="46" height="12" viewBox="0 0 46 12" fill="none" aria-hidden="true">' +
+    '<path d="M23 1c3 3.2 7.6 4.3 12 4.6-4.4.3-9 1.4-12 4.6-3-3.2-7.6-4.3-12-4.6 4.4-.3 9-1.4 12-4.6z" fill="currentColor" opacity=".9"/>' +
+    '<path d="M1 6h8M37 6h8" stroke="currentColor" stroke-width=".8" opacity=".7"/></svg>';
+  var ICO_BOOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4z"/><path d="M20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>';
+
   function viewStage(novelId, charId) {
     stopParticles();
-    var novel = novelOf(novelId);
+    var novel = novelOf(novelId) || DATA.novels[0];
     var list = charsOf(novel.id);
     var c = byId[charId] && byId[charId].novel === novel.id ? byId[charId] : list[0];
-    var chips = list.map(function (x) {
-      return '<button class="arch-chip" data-char="' + x.id + '" aria-current="' + (x.id === c.id) + '">' +
-        '<span class="arch-chip__ph"><img src="' + x.thumb + '" srcset="' + x.thumb + ' 140w, ' + thumb2xOf(x) + ' 280w" sizes="78px" alt="" width="78" height="78" loading="lazy" decoding="async"></span>' +
+    var th = CAST_THEME[novel.id] || CAST_THEME.hayth;
+    lsSet("arch:cast-novel", novel.id);
+    function chipHtml(x, clone) {
+      return '<button type="button" class="arch-chip arch-cast__item' + (clone ? " is-clone" : "") + '" data-char="' + x.id + '"' +
+        (clone ? ' tabindex="-1" aria-hidden="true"' : "") +
+        ' aria-current="' + (!clone && x.id === c.id) + '" aria-label="' + esc(x.name) + '">' +
+        '<span class="arch-chip__ph"><img src="' + x.thumb + '" srcset="' + x.thumb + ' 140w, ' + thumb2xOf(x) + ' 280w" sizes="92px" alt="" width="92" height="92" loading="lazy" decoding="async"></span>' +
         '<span class="arch-chip__n">' + esc(x.name) + "</span></button>";
+    }
+    /* حلقتين زيادة في الطرفين عشان المختار يبقى دايمًا بين جارين */
+    var realChips = list.map(function (x) { return chipHtml(x, false); });
+    var leadClones = list.length > 2 ? [chipHtml(list[list.length - 2], true), chipHtml(list[list.length - 1], true)] : [];
+    var tailClones = list.length > 2 ? [chipHtml(list[0], true), chipHtml(list[1], true)] : [];
+    var chips = leadClones.join("") + realChips.join("") + tailClones.join("");
+    var novelOpts = DATA.novels.map(function (n) {
+      return '<button type="button" class="arch-cast__novelopt" data-go="#/n/' + n.id + '" aria-current="' + (n.id === novel.id) + '">' +
+        "<span>" + esc(n.title) + "</span><small>" + esc(n.genre) + " · " + n.count + "</small></button>";
     }).join("");
-    var q = c.quotes && c.quotes.length ? c.quotes[0] : null;
 
     ROOT.innerHTML =
-      '<section class="arch-stage" style="--cc:' + c.color + '">' +
-        '<div class="arch-stage__glow" aria-hidden="true"></div>' +
-        '<div class="arch-stage__inner">' +
-          '<div class="arch-stage__art">' +
-            '<img class="is-on is-first" data-cid="' + c.id + '" src="' + artSrcSmall(c) + '" srcset="' + artSet(c) + '"' +
-              ' sizes="(max-width: 899px) 100vw, 58vw"' + artDims(c) +
+      '<section class="arch-stage arch-cast" data-novel="' + novel.id + '"' +
+        ' style="--th-bg:' + th.bg + ';--th-bg2:' + th.bg2 + ';--th-gold:' + th.ring + ';--th-accent:' + th.accent + '">' +
+        '<img class="arch-cast__bg" src="assets/archive/img/cover-' + novel.id + '-900.jpg" alt="" aria-hidden="true" decoding="async">' +
+        '<div class="arch-cast__veil" aria-hidden="true"></div>' +
+
+        '<header class="arch-cast__top">' +
+          '<button type="button" class="arch-cast__ico" data-picker="search" aria-label="بحث عن شخصية">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>' +
+          '<button type="button" class="arch-cast__title" data-cast-novels aria-haspopup="dialog">' +
+            ORN + "<h1>عالم الروايات</h1></button>" +
+          '<button type="button" class="arch-cast__ico" data-drawer-open aria-label="القائمة">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
+        "</header>" +
+
+        '<div class="arch-cast__hero">' +
+          '<div class="arch-stage__art arch-cast__art">' +
+            '<img class="is-on is-first" data-cid="' + c.id + '" src="' + c.imageSmall + '" srcset="' + c.imageSmall + ' 420w, ' + c.image + ' 900w"' +
+              ' sizes="100vw"' + artDims(c) +
               ' alt="بورتريه ' + esc(c.name) + '" fetchpriority="high" decoding="async">' +
-            '<span class="arch-stage__emblem" aria-hidden="true">' + esc(c.symbol) + "</span>" +
-          "</div>" +
-          '<div class="arch-stage__info">' +
-            '<h2 class="arch-stage__name">' + esc(c.name) + "</h2>" +
-            '<p class="arch-stage__role">' + esc(c.title) + " · " + esc(novel.title) + "</p>" +
-            (q ? '<blockquote class="arch-stage__quote">«' + esc(q.text) + "»<small>" + esc(q.ref) + "</small></blockquote>" : "") +
-            '<p class="arch-stage__desc">' + esc(c.description) + "</p>" +
-            '<div class="arch-stage__cta">' +
-              '<button class="arch-btn arch-btn--solid" data-go="#/c/' + c.id + '">افتح الملف الكامل' +
-                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-              '<button class="arch-btn" data-go="#/map/' + novel.id + "/" + c.id + '">خريطة العلاقات</button>' +
-              '<button class="arch-btn" data-fav="' + c.id + '" aria-pressed="' + isFav(c.id) + '">' +
-                (isFav(c.id) ? "★ في المفضلة" : "☆ أضف للمفضلة") + "</button>" +
-            "</div>" +
           "</div>" +
         "</div>" +
-        '<div class="arch-roster">' +
-          '<div class="arch-roster__label">' +
-            '<span class="arch-roster__novel">' + esc(novel.title) + "</span>" +
-            '<span class="arch-roster__count">' + (list.indexOf(c) + 1) + " / " + list.length + "</span>" +
-            '<span class="arch-roster__acts">' +
-              '<button type="button" class="arch-mini" data-picker="search" aria-label="بحث عن شخصية">بحث</button>' +
-              '<button type="button" class="arch-mini" data-picker="filter" aria-label="تصفية الشخصيات">تصفية</button>' +
-              '<button type="button" class="arch-mini arch-mini--wide" data-picker="all" aria-label="كل الشخصيات">كل الشخصيات</button>' +
-            "</span>" +
+
+        '<div class="arch-cast__meta">' +
+          '<h2 class="arch-stage__name arch-cast__name">' + esc(c.name) + "</h2>" +
+          '<p class="arch-stage__role arch-cast__sub">' + esc(c.title) + " · " + esc(novel.title) + "</p>" +
+          '<p class="arch-cast__tag">«' + esc(novel.tagline || "") + '»</p>' +
+          '<button type="button" class="arch-cast__go" data-go="#/c/' + c.id + '">' +
+            "عرض ملف الشخصية" +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+        "</div>" +
+
+        '<div class="arch-cast__rail">' +
+          '<button type="button" class="arch-cast__arrow" data-cast-prev aria-label="الشخصية السابقة">' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button>' +
+          '<div class="arch-roster__strip arch-cast__strip">' +
+            '<span class="arch-cast__pad" aria-hidden="true"></span>' + chips +
+            '<span class="arch-cast__pad" aria-hidden="true"></span>' + "</div>" +
+          '<button type="button" class="arch-cast__arrow" data-cast-next aria-label="الشخصية التالية">' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+        "</div>" +
+
+        '<div class="arch-cast__bar">' +
+          '<button type="button" class="arch-cast__act" data-fav="' + c.id + '" aria-pressed="' + isFav(c.id) + '">' +
+            '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></svg>' +
+            '<span class="arch-fav__label">' + (isFav(c.id) ? "في المفضلة" : "المفضلة") + "</span></button>" +
+          '<button type="button" class="arch-cast__act" data-go="#/map/' + novel.id + "/" + c.id + '">' +
+            '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.4l3.2 6.8M16.6 7.6l-3 7"/></svg>' +
+            "خريطة العلاقات</button>" +
+          '<button type="button" class="arch-cast__act" data-picker="filter">' +
+            '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M7 12h10M10 18h4"/></svg>' +
+            "تصفية الشخصيات</button>" +
+        "</div>" +
+
+        '<span class="arch-roster__count arch-cast__count">' + (list.indexOf(c) + 1) + " / " + list.length + "</span>" +
+        '<div class="arch-stage__desc arch-cast__desc" hidden>' + esc(c.description || "") + "</div>" +
+
+        '<div class="arch-cast__sheet" hidden>' +
+          '<div class="arch-cast__sheetbox" role="dialog" aria-label="تبديل الرواية">' +
+            "<h2>الروايات</h2>" + novelOpts +
           "</div>" +
-          '<div class="arch-roster__strip">' + chips + "</div>" +
         "</div>" +
       "</section>";
 
-    var strip = ROOT.querySelector(".arch-roster__strip");
+    var strip = ROOT.querySelector(".arch-cast__strip");
     var active = strip.querySelector('[aria-current="true"]');
-    if (active && strip.scrollWidth > strip.clientWidth) {
-      strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.offsetWidth / 2;
+    if (active) {
+      strip.style.scrollBehavior = "auto";
+      active.scrollIntoView({ block: "nearest", inline: "center" });
+      requestAnimationFrame(function () { strip.style.scrollBehavior = ""; });
     }
-    var firstImg = ROOT.querySelector(".arch-stage__art img");
+
+    var firstImg = ROOT.querySelector(".arch-cast__art img");
     if (firstImg) {
       setTimeout(function () {
         if (getComputedStyle(firstImg).opacity === "0") firstImg.style.opacity = "1";
-      }, 700);
-      /* لو الصورة وقعت (نت قطع/ملف ناقص) نخفي المكسور ونعرض الشعار بدله */
-      firstImg.addEventListener("error", function () {
-        firstImg.style.visibility = "hidden";
-        var st = ROOT.querySelector(".arch-stage");
-        if (st) st.classList.add("arch-stage--noart");
-      });
+      }, 600);
+      firstImg.addEventListener("error", function () { firstImg.style.visibility = "hidden"; });
     }
-    /* تحميل الشخصية اللي قبل واللي بعد قبل ما تتطلب */
     preloadNeighbours(c);
-    var st0 = ROOT.querySelector(".arch-stage");
-    if (st0) st0.style.setProperty("--art-img", 'url("' + artAbs(c) + '")');
-    document.body.classList.add("arch-roster-on");
+    document.body.classList.add("arch-cast-on");
     document.title = c.name + " — " + novel.title;
     window.scrollTo(0, 0);
   }
+
+  /* أسهم الكاروسيل + ورقة تبديل الرواية */
+  document.addEventListener("click", function (e) {
+    var sheetBtn = e.target.closest("[data-cast-novels]");
+    if (sheetBtn) {
+      var sheet = ROOT.querySelector(".arch-cast__sheet");
+      if (sheet) sheet.hidden = !sheet.hidden;
+      return;
+    }
+    var sheet = ROOT.querySelector(".arch-cast__sheet");
+    if (sheet && !sheet.hidden && e.target === sheet) { sheet.hidden = true; return; }
+    var arrow = e.target.closest("[data-cast-prev], [data-cast-next]");
+    if (arrow) {
+      var chips = Array.prototype.slice.call(ROOT.querySelectorAll(".arch-cast__item:not(.is-clone)"));
+      var i = chips.findIndex(function (b) { return b.getAttribute("aria-current") === "true"; });
+      if (i < 0) return;
+      var n = arrow.hasAttribute("data-cast-next") ? i + 1 : i - 1;
+      if (n < 0 || n >= chips.length) return;
+      chips[n].click();
+      return;
+    }
+  });
 
   /* سلّم الصور: 420 / 900 / 1086 للأصل، و480 / 1086 لنسخة الوش، و140 / 280 للثمبنيل */
   var mqShort = window.matchMedia("(max-height: 700px), (min-width: 700px) and (max-width: 899px)");
@@ -296,7 +379,9 @@
   function setArtSrc(img, c) {
     if (!img || !c) return;
     img.setAttribute("data-cid", c.id);
-    img.srcset = artSet(c);
+    var inCast = img.closest && img.closest(".arch-cast__art");
+    /* الشاشة السينمائية: 900w كحد أقصى للبورتريه الكبير — من غير ملف 1086 */
+    img.srcset = inCast ? (c.imageSmall + " 420w, " + c.image + " 900w") : artSet(c);
     img.src = c.imageSmall;
   }
   function refreshArtSrc() {
@@ -318,9 +403,13 @@
     [i - 1, i + 1].forEach(function (k) {
       var n = l[(k + l.length) % l.length];
       if (!n || n.id === c.id) return;
-      var im = new Image();
-      im.decoding = "async";
-      im.src = artSrcSmall(n);
+      /* نحمّل البورتريه الكبير للجار في وقت الخمول، فالتبديل يبقى فوري */
+      var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 220); };
+      idle(function () {
+        var im = new Image();
+        im.decoding = "async";
+        im.src = artSrc(n);
+      });
     });
   }
 
@@ -345,28 +434,38 @@
       img.classList.remove("is-on");
       img.classList.remove("is-first");
       requestAnimationFrame(function () { img.classList.add("is-on"); });
-      emblem.textContent = c.symbol;
-      emblem.classList.remove("is-pop");
-      void emblem.offsetWidth;
-      emblem.classList.add("is-pop");
-      stage.querySelector(".arch-stage__name").textContent = c.name;
-      stage.querySelector(".arch-stage__role").textContent = c.title + " · " + novelOf(c.novel).title;
+      if (emblem) {
+        emblem.textContent = c.symbol;
+        emblem.classList.remove("is-pop");
+        void emblem.offsetWidth;
+        emblem.classList.add("is-pop");
+      }
+      var nameEl = stage.querySelector(".arch-stage__name");
+      if (nameEl) nameEl.textContent = c.name;
+      var roleEl = stage.querySelector(".arch-stage__role");
+      if (roleEl) roleEl.textContent = c.title + " · " + novelOf(c.novel).title;
+      var descEl = stage.querySelector(".arch-stage__desc");
       var qEl = stage.querySelector(".arch-stage__quote");
       var q = c.quotes && c.quotes.length ? c.quotes[0] : null;
-      if (q) {
+      if (q && descEl) {
         if (!qEl) {
           qEl = document.createElement("blockquote");
           qEl.className = "arch-stage__quote";
-          stage.querySelector(".arch-stage__desc").before(qEl);
+          descEl.before(qEl);
         }
         qEl.innerHTML = "«" + esc(q.text) + "»<small>" + esc(q.ref) + "</small>";
       } else if (qEl) { qEl.remove(); }
-      stage.querySelector(".arch-stage__desc").textContent = c.description;
-      stage.querySelector('[data-go^="#/c/"]').setAttribute("data-go", "#/c/" + c.id);
+      if (descEl) descEl.textContent = c.description || "";
+      var goEl = stage.querySelector('[data-go^="#/c/"]');
+      if (goEl) goEl.setAttribute("data-go", "#/c/" + c.id);
       var favBtn = stage.querySelector("[data-fav]");
-      favBtn.setAttribute("data-fav", c.id);
-      favBtn.setAttribute("aria-pressed", String(isFav(c.id)));
-      favBtn.textContent = isFav(c.id) ? "★ في المفضلة" : "☆ أضف للمفضلة";
+      if (favBtn) {
+        favBtn.setAttribute("data-fav", c.id);
+        favBtn.setAttribute("aria-pressed", String(isFav(c.id)));
+        var favLabel = favBtn.querySelector(".arch-fav__label");
+        var txt = isFav(c.id) ? "في المفضلة" : "المفضلة";
+        if (favLabel) favLabel.textContent = txt; else favBtn.textContent = txt;
+      }
       var label = stage.querySelector(".arch-roster__count");
       var list = charsOf(c.novel);
       if (label) label.textContent = (list.indexOf(c) + 1) + " / " + list.length;
@@ -416,64 +515,65 @@
         "<b>" + esc(ch.title) + "</b><span>" + esc((ch.n && ch.n !== "—" ? "الفصل " + ch.n + " · " : "") + "صفحة " + ch.page) + "</span></li>";
     }).join("");
 
+    var th = CAST_THEME[novel.id] || CAST_THEME.hayth;
+    var ICO = {
+      person: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3.1-5.4 7-5.4s7 1.8 7 5.4"/></svg>',
+      star: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></svg>',
+      link: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a4 4 0 005.7 0l2.3-2.3a4 4 0 10-5.7-5.7L11 6.3"/><path d="M14 11a4 4 0 00-5.7 0L6 13.3a4 4 0 105.7 5.7l1.3-1.3"/></svg>',
+      eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+      quote: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7H5v5h4c0 2.5-1.3 4-4 5M19 7h-4v5h4c0 2.5-1.3 4-4 5"/></svg>',
+      clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg>'
+    };
+    function sec(icon, title, body) {
+      if (!body) return "";
+      return '<section class="arch-prof2__sec"><h2><span>' + esc(title) + "</span></h2>" + body + "</section>";
+    }
+
+    var relHtml = rels ? '<div class="arch-prof2__rel">' + rels + "</div>" : "";
+
     ROOT.innerHTML =
-      '<article class="arch-profile" style="--cc:' + c.color + '">' +
-        '<header class="arch-hero" style="--hero-img:url(&quot;' + artAbs(c) + '&quot;)">' +
-          '<img class="arch-hero__bg" data-cid="' + c.id + '" src="' + artSrc(c) + '" srcset="' + artSet(c) + '"' +
-            ' sizes="(max-width: 899px) 100vw, 62vw"' + artDims(c) +
-            ' alt="بورتريه ' + esc(c.name) + '" fetchpriority="high" decoding="async">' +
-          '<div class="arch-hero__body">' +
-            '<span class="arch-hero__novel">' + esc(novel.title) + " · " + esc(novel.genre) + "</span>" +
-            '<h1 class="arch-hero__name">' + esc(c.name) + "</h1>" +
-            '<p class="arch-hero__title">' + esc(c.title) + "</p>" +
-          "</div>" +
+      '<article class="arch-prof2" data-novel="' + novel.id + '"' +
+        ' style="--th-bg:' + th.bg + ';--th-bg2:' + th.bg2 + ';--th-gold:' + th.ring + ';--th-accent:' + th.accent + '">' +
+        '<header class="arch-prof2__top">' +
+          '<a class="arch-prof2__ico" href="#/n/' + novel.id + "/" + c.id + '" aria-label="رجوع">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6l6 6-6 6"/></svg></a>' +
+          '<a class="arch-prof2__title" href="#/n/' + novel.id + '/' + c.id + '">' + ORN + "<h1>عالم الروايات</h1></a>" +
+          '<button type="button" class="arch-prof2__ico" data-picker="search" aria-label="بحث">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>' +
         "</header>" +
 
-        '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">01</span><h2 class="arch-sec__h">الهوية</h2></div>' +
-          '<dl class="arch-facts">' +
-            '<div class="arch-fact"><dt>الاسم</dt><dd>' + esc(c.name) + "</dd></div>" +
-            '<div class="arch-fact"><dt>الرواية</dt><dd>' + esc(novel.title) + "</dd></div>" +
-            '<div class="arch-fact"><dt>الدور</dt><dd>' + esc(c.title) + "</dd></div>" +
-            '<div class="arch-fact"><dt>العمر</dt><dd>' + (c.age ? esc(c.age) : placeholder("غير محدَّد في النص")) + "</dd></div>" +
-            '<div class="arch-fact"><dt>أول ظهور</dt><dd>' + (c.firstAppearance ? esc(c.firstAppearance) : placeholder("لم يُحدَّد بعد")) + "</dd></div>" +
-          "</dl></section>" +
+        '<div class="arch-prof2__hero">' +
+          '<img data-cid="' + c.id + '" src="' + c.imageSmall + '" srcset="' + c.imageSmall + ' 420w, ' + c.image + ' 900w"' +
+            ' sizes="100vw"' + artDims(c) + ' alt="بورتريه ' + esc(c.name) + '" fetchpriority="high" decoding="async">' +
+        "</div>" +
 
-        '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">02</span><h2 class="arch-sec__h">لمحة عن الشخصية</h2></div>' +
-          "<p>" + esc(c.description) + "</p>" +
-          (c.appearance ? "<p>" + esc(c.appearance) + "</p>" : "") +
-        "</section>" +
+        '<div class="arch-prof2__id">' +
+          "<h1>" + esc(c.name) + "</h1>" +
+          "<p>" + esc(c.title) + " · " + esc(novel.title) + "</p>" +
+          '<p class="arch-prof2__tag">«' + esc(novel.tagline || "") + '»</p>' +
+        "</div>" +
 
-        '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">03</span><h2 class="arch-sec__h">التحليل</h2></div>' +
-          (c.personality ? "<p>" + esc(c.personality) + "</p>"
-            : '<div class="arch-tags"><span class="arch-tag">' + esc(c.title) + '</span><span class="arch-tag">' + esc(novel.genre) + '</span></div><p style="margin-top:14px">' +
-              esc("التحليل الشخصي التفصيلي لم يُكتب بعد. البيانات هنا مأخوذة من النص فقط، وأي إضافة تبقى قابلة للتعديل من ملف البيانات.") + "</p>") +
-        "</section>" +
-
-        '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">04</span><h2 class="arch-sec__h">العلاقات</h2></div>' +
-          (rels ? '<div class="arch-rel">' + rels + "</div>"
-                : '<p>' + esc("لا توجد علاقات موثّقة لهذه الشخصية في النص بعد.") + "</p>") +
-        "</section>" +
-
-        '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">05</span><h2 class="arch-sec__h">اقتباسات</h2></div>' +
-          (quotes || '<p>' + esc("لا يوجد اقتباس منسوب لهذه الشخصية في النص المتاح.") + "</p>") +
-        "</section>" +
-
-        '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">06</span><h2 class="arch-sec__h">الخط الزمني</h2></div>' +
-          '<div class="arch-chapter"><label for="arch-ch">أنا وصلت إلى</label><select id="arch-ch">' + chapOpts + "</select>" +
-          '<span style="font-size:.78rem;color:var(--muted)">اختر فصلك الحالي لإخفاء ما بعده</span></div>' +
-          spoilerWrap('<ul class="arch-tl">' + timeline + "</ul>", "خط زمني قد يكشف أحداثًا") +
-        "</section>" +
-
-        '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">07</span><h2 class="arch-sec__h">تنقّل</h2></div>' +
-          '<div class="arch-stage__cta">' +
+        '<div class="arch-prof2__body">' +
+          sec(ICO.person, "نبذة عن الشخصية", c.description ? "<p>" + esc(c.description) + "</p>" : "") +
+          sec(ICO.eye, "ملامحها", c.appearance ? "<p>" + esc(c.appearance) + "</p>" : "") +
+          sec(ICO.star, "شخصيتها", c.personality ? "<p>" + esc(c.personality) + "</p>" : "") +
+          sec(ICO.link, "علاقاتها", relHtml) +
+          sec(ICO.quote, "اقتباسات", quotes) +
+          sec(ICO.person, "أول ظهور", c.firstAppearance ? "<p>" + esc(c.firstAppearance) + "</p>" : "") +
+          sec(ICO.clock, "الخط الزمني",
+            '<div class="arch-chapter"><label for="arch-ch">أنا وصلت إلى</label><select id="arch-ch">' + chapOpts + "</select></div>" +
+            spoilerWrap('<ul class="arch-tl">' + timeline + "</ul>", "خط زمني قد يكشف أحداثًا")) +
+          '<div class="arch-prof2__acts">' +
             '<a class="arch-btn" href="#/n/' + novel.id + "/" + c.id + '">رجوع إلى الاختيار</a>' +
             '<a class="arch-btn" href="#/map/' + novel.id + "/" + c.id + '">خريطة العلاقات</a>' +
             '<a class="arch-btn" href="world-' + novel.id + '.html">صفحة العالم</a>' +
             '<button class="arch-btn" data-fav="' + c.id + '" aria-pressed="' + isFav(c.id) + '">' + (isFav(c.id) ? "★ في المفضلة" : "☆ أضف للمفضلة") + "</button>" +
           "</div>" +
-        "</section>" +
+        "</div>" +
       "</article>";
 
+    document.body.classList.add("arch-cast-on");
+    document.title = c.name + " — " + novel.title;
     var sel = ROOT.querySelector("#arch-ch");
     if (sel) {
       sel.value = String(state.chapter);
@@ -866,10 +966,12 @@
     var parts = h.split("/").filter(Boolean); // ["", "n", "hayth", "irem"]
     if (window.__archScrollTrack) { window.__archScrollTrack(); window.__archScrollTrack = null; }
     document.body.classList.remove("arch-roster-on");
+    document.body.classList.remove("arch-cast-on");
     if (parts[0] === "n" && parts[1]) return viewStage(parts[1], parts[2]);
     if (parts[0] === "c" && parts[1]) return viewProfile(parts[1]);
     if (parts[0] === "map") return viewMap(parts[1] || DATA.novels[0].id, parts[2]);
-    return viewEntrance();
+    /* شاشة اختيار الشخصيات بقت المدخل الأساسي للأرشيف */
+    return viewStage(castNovel(), null);
   }
 
   /* ---------------- البحث والتصفية وكل الشخصيات ---------------- */
