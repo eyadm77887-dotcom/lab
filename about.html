@@ -17,6 +17,8 @@
 </head>
 <body>
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
@@ -28,11 +30,8 @@
       <a class="nav__link" href="index.html#worlds">العوالم</a>
       <a class="nav__link" href="library.html">المكتبة</a>
       <a class="nav__link" href="about.html" aria-current="page">عن المؤلف</a>
-      <a class="nav__link" href="quiz.html">أي رواية أبدأ؟</a>
-      <a class="nav__link" href="characters.html">الشخصيات</a>
     </nav>
     <div class="nav__actions">
-      <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
       <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
       <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -42,18 +41,13 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__head">
     <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="lang-btn lang-btn--wide" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
-      <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav class="drawer__list" aria-label="قائمة الجوال">
     <a href="index.html">الرئيسية <span>HOME</span></a>
     <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
     <a href="library.html">المكتبة <span>LIBRARY</span></a>
     <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
-    <a href="quiz.html">أي رواية أبدأ؟ <span>QUIZ</span></a>
-    <a href="characters.html">الشخصيات <span>CHARACTERS</span></a>
   </nav>
 </div>
 <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
@@ -160,7 +154,6 @@
         <h4>الموقع</h4>
         <ul>
           <li><a href="library.html">المكتبة</a></li>
-          <li><a href="characters.html">الشخصيات</a></li>
           <li><a href="about.html">عن المؤلف</a></li>
           <li><a href="reader.html?book=hayth">القارئ</a></li>
         </ul>
@@ -174,6 +167,5 @@
 </footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/i18n.js"></script>
 </body>
 </html>

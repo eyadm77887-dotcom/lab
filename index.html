@@ -17,6 +17,8 @@
 </head>
 <body>
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 
 <!-- NAV -->
 <header class="nav">
@@ -33,11 +35,8 @@
       <a class="nav__link" href="index.html#worlds">العوالم</a>
       <a class="nav__link" href="library.html">المكتبة</a>
       <a class="nav__link" href="about.html">عن المؤلف</a>
-      <a class="nav__link" href="quiz.html">أي رواية أبدأ؟</a>
-      <a class="nav__link" href="characters.html">الشخصيات</a>
     </nav>
     <div class="nav__actions">
-      <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
       <button class="icon-btn" data-search-open aria-label="ابحث في الموقع">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       </button>
@@ -53,20 +52,15 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__head">
     <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="lang-btn lang-btn--wide" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
     <button class="icon-btn" data-drawer-close aria-label="إغلاق">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    </div>
   </div>
   <nav class="drawer__list" aria-label="قائمة الجوال">
     <a href="index.html">الرئيسية <span>HOME</span></a>
     <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
     <a href="library.html">المكتبة <span>LIBRARY</span></a>
     <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
-    <a href="quiz.html">أي رواية أبدأ؟ <span>QUIZ</span></a>
-    <a href="characters.html">الشخصيات <span>CHARACTERS</span></a>
   </nav>
 </div>
 
@@ -124,7 +118,7 @@
       <div class="portals">
         <!-- HAYTH -->
         <article class="portal reveal" style="--accent:#7C86FF" data-delay="0">
-          <div class="portal__bg portal__bg--hayth" style="background-image:url('assets/img/world-hayth.jpg')" aria-hidden="true"></div>
+          <div class="portal__bg" style="background-image:url('assets/img/world-hayth.jpg')" aria-hidden="true"></div>
           <span class="portal__num">I</span>
           <span class="portal__genre-chip">خيال علمي</span>
           <div class="portal__body">
@@ -153,7 +147,7 @@
 
         <!-- LOST HORIZON -->
         <article class="portal reveal" style="--accent:#D89A4E" data-delay="90">
-          <div class="portal__bg portal__bg--lost" style="background-image:url('assets/img/world-lost.jpg')" aria-hidden="true"></div>
+          <div class="portal__bg" style="background-image:url('assets/img/world-lost.jpg')" aria-hidden="true"></div>
           <span class="portal__num">II</span>
           <span class="portal__genre-chip">مغامرة وغموض</span>
           <div class="portal__body">
@@ -182,7 +176,7 @@
 
         <!-- MATHA -->
         <article class="portal reveal" style="--accent:#E0705A" data-delay="180">
-          <div class="portal__bg portal__bg--matha" style="background-image:url('assets/img/world-matha.jpg')" aria-hidden="true"></div>
+          <div class="portal__bg" style="background-image:url('assets/img/world-matha.jpg')" aria-hidden="true"></div>
           <span class="portal__num">III</span>
           <span class="portal__genre-chip">حكاية إنسانية</span>
           <div class="portal__body">
@@ -247,7 +241,6 @@
         <h4>الموقع</h4>
         <ul>
           <li><a href="library.html">المكتبة</a></li>
-          <li><a href="characters.html">الشخصيات</a></li>
           <li><a href="about.html">عن المؤلف</a></li>
           <li><a href="reader.html?book=hayth">القارئ</a></li>
         </ul>
@@ -262,6 +255,5 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/i18n.js"></script>
 </body>
 </html>

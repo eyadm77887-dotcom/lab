@@ -17,6 +17,8 @@
 </head>
 <body>
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
@@ -28,11 +30,8 @@
       <a class="nav__link" href="index.html#worlds" aria-current="page">العوالم</a>
       <a class="nav__link" href="library.html">المكتبة</a>
       <a class="nav__link" href="about.html">عن المؤلف</a>
-      <a class="nav__link" href="quiz.html">أي رواية أبدأ؟</a>
-      <a class="nav__link" href="characters.html">الشخصيات</a>
     </nav>
     <div class="nav__actions">
-      <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
       <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
       <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -42,18 +41,13 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__head">
     <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="lang-btn lang-btn--wide" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
-      <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav class="drawer__list" aria-label="قائمة الجوال">
     <a href="index.html">الرئيسية <span>HOME</span></a>
     <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
     <a href="library.html">المكتبة <span>LIBRARY</span></a>
     <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
-    <a href="quiz.html">أي رواية أبدأ؟ <span>QUIZ</span></a>
-    <a href="characters.html">الشخصيات <span>CHARACTERS</span></a>
   </nav>
 </div>
 <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
@@ -70,7 +64,7 @@
 </div>
 <main id="main">
   <header class="world-hero" style="--accent:#7C86FF">
-    <div class="world-hero__bg world-hero__bg--hayth" style="background-image:url('assets/img/world-hayth.jpg')" aria-hidden="true"></div>
+    <div class="world-hero__bg" style="background-image:url('assets/img/world-hayth.jpg')" aria-hidden="true"></div>
     <div class="wrap">
       <a class="world-hero__back" href="index.html#worlds">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
@@ -90,21 +84,16 @@
         <div class="world-hero__text">
           <span class="eyebrow eyebrow--plain">عالم ١</span>
           <h1 class="world-hero__title">حيث لا نصل</h1>
-          <p class="world-hero__title-en latin" dir="ltr" lang="en">Where We Don't Reach</p>
           <div class="world-hero__meta">
             <span>خيال علمي</span><span class="dot"></span>
             <span>146 صفحة</span><span class="dot"></span>
             <span>من الكتاب</span>
           </div>
           <p class="world-hero__blurb">حكاية عن إيريم، فتاة هادئة تحب أن تفهم قبل أن تتكلم، تحمل حلمًا أكبر من صوتها، وتجد نفسها قائدة لرحلة لم تخطط لها. وهي أيضًا حكاية عن الذين يبقون على الأرض: عن الأمهات والآباء، وعن الأصوات التي تنادي في الظلام دون جواب.</p>
-          <div class="world-hero__epi" style="border-inline-start:1px solid var(--line);padding-inline-start:16px">
-            <p class="world-hero__blurb" style="color:var(--gold-soft);margin:0">«وإلى كل من ظلّ ينتظر على الأرض، ولم يتوقف عن قول: نحن هنا.» <span style="color:var(--muted);font-size:.85em">— الإهداء</span></p>
-            <p class="world-hero__epi-en" dir="ltr" lang="en">“And to everyone who kept waiting on Earth, and never stopped saying: we are here.” <span>— Dedication</span></p>
-          </div>
+          <p class="world-hero__blurb" style="color:var(--gold-soft);border-inline-start:1px solid var(--line);padding-inline-start:16px">«وإلى كل من ظلّ ينتظر على الأرض، ولم يتوقف عن قول: نحن هنا.» <span style="color:var(--muted);font-size:.85em">— الإهداء</span></p>
           <div class="world-hero__cta">
             <a class="btn btn--gold" href="reader.html?book=hayth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ الكتاب</a>
-            <a class="btn btn--ghost" href="reader.html?book=hayth&page=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ أول فصل</a>
-            <a class="btn btn--quiet" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
+            <a class="btn btn--ghost" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
           </div>
         </div>
       </div>
@@ -127,57 +116,37 @@
           <article class="character">
             <div class="character__initial" aria-hidden="true">إ</div>
             <h3>إيريم</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Irem</p>
             <p class="character__role">بطلة الحكاية</p>
-            <p class="character__role-en" dir="ltr" lang="en">The heroine</p>
             <p>فتاة من الدار البيضاء، هادئة، تحب أن تفهم قبل أن تتكلم، وتحمل حلمًا أكبر من صوتها.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">إ</div>
             <h3>إيفن</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Even</p>
             <p class="character__role">رفيقها</p>
-            <p class="character__role-en" dir="ltr" lang="en">Her companion</p>
             <p>روبوت بحجم طفل صغير، وصل إلى بيتهم وهي في الخامسة. كبر معها، وبقي صوته وعيناه كما هما.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">س</div>
             <h3>سلمى</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Salma</p>
             <p class="character__role">صديقة</p>
-            <p class="character__role-en" dir="ltr" lang="en">A friend</p>
             <p>زميلتها في مقرر الملاحة المدارية: سريعة الكلام، سريعة الضحك، من النوع الذي يدخل القاعة فيعرف الجميع أنه دخل.</p>
-          </article>
-          <article class="character">
-            <div class="character__initial" aria-hidden="true">ر</div>
-            <h3>رنا</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Rana</p>
-            <p class="character__role">الاتصالات والبيانات</p>
-            <p class="character__role-en" dir="ltr" lang="en">Communications and data</p>
-            <p>من فريق البعثة: هادئة في معظم الوقت، تعمل في ركنها بين شاشاتها، وأول من يسمع ما يأتي من الأرض.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">ل</div>
             <h3>لُجين</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Lujain</p>
             <p class="character__role">من غرفة التحكم الأرضية</p>
-            <p class="character__role-en" dir="ltr" lang="en">From ground control</p>
             <p>صوت الدار البيضاء في السمّاعات: دافئ وواضح، يتابع الرحلة من الأرض.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">د</div>
             <h3>دانيال رويز</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Daniel Ruiz</p>
             <p class="character__role">عالم كواكب وجيولوجيا</p>
-            <p class="character__role-en" dir="ltr" lang="en">Planetary scientist</p>
             <p>من أصحاب الملفات في البعثة، والوحيد الذي ترك في ملفه ما يشبه خطة عمل.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">س</div>
             <h3>سارين</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Sareen</p>
             <p class="character__role">من فريق البرج</p>
-            <p class="character__role-en" dir="ltr" lang="en">From the tower team</p>
             <p>الصوت الذي يحمل الأخبار الكبيرة من الأرض إلى المدار.</p>
           </article>
         </div>
@@ -188,17 +157,14 @@
           
           <blockquote class="quote">
             <p>لا يُرى من النجوم إلا ضوؤها، وضوؤها يخرج منها قبل أن نولد بزمن طويل. قد يكون النجم الذي ننظر إليه الليلة قد انطفأ منذ آلاف السنين، ولا نعرف ذلك، ونظل نراه كأنه حاضر.</p>
-            <p class="quote__en" dir="ltr" lang="en">“We see only the light of the stars, and that light left them long before we were born. The star we look at tonight may have gone out thousands of years ago, and we would not know, and we would keep seeing it as if it were here.”</p>
             <footer>من المقدمة</footer>
           </blockquote>
           <blockquote class="quote">
             <p>نحن هنا، ولن نذهب إلى أي مكان.</p>
-            <p class="quote__en" dir="ltr" lang="en">“We are here, and we are not going anywhere.”</p>
             <footer>لُجين — من الفصل الثامن</footer>
           </blockquote>
           <blockquote class="quote">
             <p>وإلى كل من ظلّ ينتظر على الأرض، ولم يتوقف عن قول: نحن هنا.</p>
-            <p class="quote__en" dir="ltr" lang="en">“And to everyone who kept waiting on Earth, and never stopped saying: we are here.”</p>
             <footer>الإهداء</footer>
           </blockquote>
         </div>
@@ -293,7 +259,6 @@
         <h4>الموقع</h4>
         <ul>
           <li><a href="library.html">المكتبة</a></li>
-          <li><a href="characters.html">الشخصيات</a></li>
           <li><a href="about.html">عن المؤلف</a></li>
           <li><a href="reader.html?book=hayth">القارئ</a></li>
         </ul>
@@ -307,6 +272,5 @@
 </footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/i18n.js"></script>
 </body>
 </html>

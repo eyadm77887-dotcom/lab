@@ -17,6 +17,8 @@
 </head>
 <body>
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
@@ -28,11 +30,8 @@
       <a class="nav__link" href="index.html#worlds" aria-current="page">العوالم</a>
       <a class="nav__link" href="library.html">المكتبة</a>
       <a class="nav__link" href="about.html">عن المؤلف</a>
-      <a class="nav__link" href="quiz.html">أي رواية أبدأ؟</a>
-      <a class="nav__link" href="characters.html">الشخصيات</a>
     </nav>
     <div class="nav__actions">
-      <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
       <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
       <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -42,18 +41,13 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__head">
     <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="lang-btn lang-btn--wide" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
-      <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav class="drawer__list" aria-label="قائمة الجوال">
     <a href="index.html">الرئيسية <span>HOME</span></a>
     <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
     <a href="library.html">المكتبة <span>LIBRARY</span></a>
     <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
-    <a href="quiz.html">أي رواية أبدأ؟ <span>QUIZ</span></a>
-    <a href="characters.html">الشخصيات <span>CHARACTERS</span></a>
   </nav>
 </div>
 <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
@@ -70,7 +64,7 @@
 </div>
 <main id="main">
   <header class="world-hero" style="--accent:#D89A4E">
-    <div class="world-hero__bg world-hero__bg--lost" style="background-image:url('assets/img/world-lost.jpg')" aria-hidden="true"></div>
+    <div class="world-hero__bg" style="background-image:url('assets/img/world-lost.jpg')" aria-hidden="true"></div>
     <div class="wrap">
       <a class="world-hero__back" href="index.html#worlds">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
@@ -90,21 +84,16 @@
         <div class="world-hero__text">
           <span class="eyebrow eyebrow--plain">عالم ٢</span>
           <h1 class="world-hero__title">Lost Horizon</h1>
-          <p class="world-hero__title-en latin" dir="ltr" lang="en">Lost Horizon</p>
           <div class="world-hero__meta">
             <span>مغامرة وغموض</span><span class="dot"></span>
             <span>49 صفحة</span><span class="dot"></span>
             <span>إهداء</span>
           </div>
           <p class="world-hero__blurb">تبدأ الحكاية بكتاب من نوع لا يُفتح إلا مرة واحدة، وبأخوين لم يكن مقدَّرًا لأيّ منهما أن يفتحه وحده: أحدهما لم يستطع مقاومة باب مغلق، والآخر لم يحتمل أن يتركه يعبره بمفرده. بين أهرامات وليالي صحراء وحارث عجوز يعرف أكثر مما يقول، هذه قصة عن يدٍ تفلت، وعن كل ما قد يفعله المرء ليمسك بها من جديد.</p>
-          <div class="world-hero__epi" style="border-inline-start:1px solid var(--line);padding-inline-start:16px">
-            <p class="world-hero__blurb" style="color:var(--gold-soft);margin:0">«ما زلتُ ممسكًا بيدك يا عمر. انتظرني.» <span style="color:var(--muted);font-size:.85em">— آدم</span></p>
-            <p class="world-hero__epi-en" dir="ltr" lang="en">“I am still holding your hand, Omar. Wait for me.” <span>— Adam</span></p>
-          </div>
+          <p class="world-hero__blurb" style="color:var(--gold-soft);border-inline-start:1px solid var(--line);padding-inline-start:16px">«ما زلتُ ممسكًا بيدك يا عمر. انتظرني.» <span style="color:var(--muted);font-size:.85em">— آدم</span></p>
           <div class="world-hero__cta">
             <a class="btn btn--gold" href="reader.html?book=lost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ الكتاب</a>
-            <a class="btn btn--ghost" href="reader.html?book=lost&page=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ أول فصل</a>
-            <a class="btn btn--quiet" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
+            <a class="btn btn--ghost" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
           </div>
         </div>
       </div>
@@ -127,49 +116,37 @@
           <article class="character">
             <div class="character__initial" aria-hidden="true">آ</div>
             <h3>آدم</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Adam</p>
             <p class="character__role">أحد الأخوين</p>
-            <p class="character__role-en" dir="ltr" lang="en">One of the brothers</p>
             <p>الأخ الذي لم يحتمل أن يترك أخاه يعبر الباب المغلق بمفرده، والذي ظلّ ممسكًا بيده.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">ع</div>
             <h3>عمر</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Omar</p>
             <p class="character__role">الأخ الآخر</p>
-            <p class="character__role-en" dir="ltr" lang="en">The other brother</p>
             <p>الذي لم يستطع مقاومة باب مغلق، والذي يدور حوله انتظار الحكاية كلها.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">ت</div>
             <h3>تارا</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Tara</p>
             <p class="character__role">حفيدة صاحب المكتبة</p>
-            <p class="character__role-en" dir="ltr" lang="en">The bookshop owner's granddaughter</p>
             <p>فتاة في مقتبل العمر، تشعّ عيناها بذكاء حاد وفضول لا ينتهي، وتشعر أن جدّها ليس كباقي الأجداد.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">ن</div>
             <h3>نديم</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Nadeem</p>
             <p class="character__role">حاضر دائمًا</p>
-            <p class="character__role-en" dir="ltr" lang="en">Always there</p>
             <p>يجلس على الكرسي الخشبي بجانب النافذة في صمته المعتاد، كأن الغرفة لم تكن لتكتمل بدونه.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">ج</div>
             <h3>الجد</h3>
-            <p class="character__name-en" dir="ltr" lang="en">The grandfather</p>
             <p class="character__role">صاحب المكتبة</p>
-            <p class="character__role-en" dir="ltr" lang="en">The bookshop owner</p>
             <p>الرجل المسنّ الذي يرى ما وراء جدران غرفته، ويعرف أكثر مما يقول.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">س</div>
             <h3>سكار</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Skar</p>
             <p class="character__role">الخصم</p>
-            <p class="character__role-en" dir="ltr" lang="en">The antagonist</p>
             <p>شخص يظنّ نفسه مجرد رجل انتظر طويلًا.</p>
           </article>
         </div>
@@ -180,17 +157,14 @@
           
           <blockquote class="quote">
             <p>بعض الكتب لا تُكتب. بل يُعثر عليها.</p>
-            <p class="quote__en" dir="ltr" lang="en">“Some books are not written. They are found.”</p>
             <footer>من المقدمة</footer>
           </blockquote>
           <blockquote class="quote">
             <p>تحت الرمال والأحجار، هذه قصة عن يدٍ تفلت، وعن كل ما قد يفعله المرء ليمسك بها من جديد.</p>
-            <p class="quote__en" dir="ltr" lang="en">“Under the sand and the stones, this is a story about a hand that slips away, and about everything a person may do to hold it again.”</p>
             <footer>من المقدمة</footer>
           </blockquote>
           <blockquote class="quote">
             <p>ما زلتُ ممسكًا بيدك يا عمر. انتظرني.</p>
-            <p class="quote__en" dir="ltr" lang="en">“I am still holding your hand, Omar. Wait for me.”</p>
             <footer>الإهداء — آدم</footer>
           </blockquote>
         </div>
@@ -295,7 +269,6 @@
         <h4>الموقع</h4>
         <ul>
           <li><a href="library.html">المكتبة</a></li>
-          <li><a href="characters.html">الشخصيات</a></li>
           <li><a href="about.html">عن المؤلف</a></li>
           <li><a href="reader.html?book=hayth">القارئ</a></li>
         </ul>
@@ -309,6 +282,5 @@
 </footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/i18n.js"></script>
 </body>
 </html>

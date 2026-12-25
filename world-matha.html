@@ -17,6 +17,8 @@
 </head>
 <body>
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
@@ -28,11 +30,8 @@
       <a class="nav__link" href="index.html#worlds" aria-current="page">العوالم</a>
       <a class="nav__link" href="library.html">المكتبة</a>
       <a class="nav__link" href="about.html">عن المؤلف</a>
-      <a class="nav__link" href="quiz.html">أي رواية أبدأ؟</a>
-      <a class="nav__link" href="characters.html">الشخصيات</a>
     </nav>
     <div class="nav__actions">
-      <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
       <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
       <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -42,18 +41,13 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__head">
     <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="lang-btn lang-btn--wide" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
-      <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav class="drawer__list" aria-label="قائمة الجوال">
     <a href="index.html">الرئيسية <span>HOME</span></a>
     <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
     <a href="library.html">المكتبة <span>LIBRARY</span></a>
     <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
-    <a href="quiz.html">أي رواية أبدأ؟ <span>QUIZ</span></a>
-    <a href="characters.html">الشخصيات <span>CHARACTERS</span></a>
   </nav>
 </div>
 <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
@@ -70,7 +64,7 @@
 </div>
 <main id="main">
   <header class="world-hero" style="--accent:#E0705A">
-    <div class="world-hero__bg world-hero__bg--matha" style="background-image:url('assets/img/world-matha.jpg')" aria-hidden="true"></div>
+    <div class="world-hero__bg" style="background-image:url('assets/img/world-matha.jpg')" aria-hidden="true"></div>
     <div class="wrap">
       <a class="world-hero__back" href="index.html#worlds">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
@@ -90,21 +84,16 @@
         <div class="world-hero__text">
           <span class="eyebrow eyebrow--plain">عالم ٣</span>
           <h1 class="world-hero__title">ماذا تنتظر؟</h1>
-          <p class="world-hero__title-en latin" dir="ltr" lang="en">What Are You Waiting For</p>
           <div class="world-hero__meta">
             <span>حكاية إنسانية</span><span class="dot"></span>
             <span>108 صفحة</span><span class="dot"></span>
             <span>إهداء</span>
           </div>
           <p class="world-hero__blurb">هاروتو شاب يعيش في أوساكا، في مدينة لم تكن مميزة عند الآخرين، لكنها كانت بالنسبة له أكثر من مجرد مكان. قصة تمضي بين مدينتين وبضع محطات، عن أشياء صغيرة لا ينساها أحد، وعن سؤال بسيط لا مفرّ منه: ماذا تنتظر؟</p>
-          <div class="world-hero__epi" style="border-inline-start:1px solid var(--line);padding-inline-start:16px">
-            <p class="world-hero__blurb" style="color:var(--gold-soft);margin:0">«قلتِ لي أن أكفّ عن هذا العبث. وكنتِ محقّة. شكرًا لك.» <span style="color:var(--muted);font-size:.85em">— هاروتو</span></p>
-            <p class="world-hero__epi-en" dir="ltr" lang="en">“Every one of us stood somewhere, once, and waited.” <span>— Dedication</span></p>
-          </div>
+          <p class="world-hero__blurb" style="color:var(--gold-soft);border-inline-start:1px solid var(--line);padding-inline-start:16px">«قلتِ لي أن أكفّ عن هذا العبث. وكنتِ محقّة. شكرًا لك.» <span style="color:var(--muted);font-size:.85em">— هاروتو</span></p>
           <div class="world-hero__cta">
             <a class="btn btn--gold" href="reader.html?book=matha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ الكتاب</a>
-            <a class="btn btn--ghost" href="reader.html?book=matha&page=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ أول فصل</a>
-            <a class="btn btn--quiet" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
+            <a class="btn btn--ghost" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
           </div>
         </div>
       </div>
@@ -127,41 +116,31 @@
           <article class="character">
             <div class="character__initial" aria-hidden="true">ه</div>
             <h3>هاروتو</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Haruto</p>
             <p class="character__role">صاحب الحكاية</p>
-            <p class="character__role-en" dir="ltr" lang="en">The one whose story this is</p>
             <p>شاب هادئ يتردّد، يحب الأشياء التي يعرف أنها ستحدث، ويعيش في أوساكا حيث الشوارع التي حفظ خطواتها.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">م</div>
             <h3>ميساكي</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Misaki</p>
             <p class="character__role">شخصية محورية</p>
-            <p class="character__role-en" dir="ltr" lang="en">A central figure</p>
             <p>أحيانًا لا تبدأ القصة عندما يقع أحدهم في الحب، بل عندما يبدأ شخص آخر في النظر إليه بطريقة مختلفة.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">س</div>
             <h3>سايوري</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Sayuri</p>
             <p class="character__role">شخصية محورية</p>
-            <p class="character__role-en" dir="ltr" lang="en">One of the people who walk in</p>
             <p>من الناس الذين يدخلون حياتنا ليس لأنهم سيبقون فيها، بل لأنهم يرون شيئًا داخلنا قبل أن نراه نحن.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">ن</div>
             <h3>نانامي</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Nanami</p>
             <p class="character__role">والدته</p>
-            <p class="character__role-en" dir="ltr" lang="en">His mother</p>
             <p>صوتها يأتي من خارج الغرفة، وتضع الإفطار على الطاولة، وتقول الجملة نفسها دائمًا.</p>
           </article>
           <article class="character">
             <div class="character__initial" aria-hidden="true">ت</div>
             <h3>تاكِرو</h3>
-            <p class="character__name-en" dir="ltr" lang="en">Takero</p>
             <p class="character__role">والده</p>
-            <p class="character__role-en" dir="ltr" lang="en">His father</p>
             <p>رجل هادئ، يجلس في الجهة الأخرى من الطاولة يقرأ الأوراق قبل الذهاب إلى العمل.</p>
           </article>
         </div>
@@ -172,17 +151,14 @@
           
           <blockquote class="quote">
             <p>كل واحدٍ منا وقف يومًا في مكانٍ ما، وانتظر.</p>
-            <p class="quote__en" dir="ltr" lang="en">“Every one of us stood somewhere, once, and waited.”</p>
             <footer>من المقدمة</footer>
           </blockquote>
           <blockquote class="quote">
             <p>هاروتو ليس بطلًا. لا ينقذ العالم، ولا ينتصر بشجاعة في لحظة كبرى واحدة. إنه هادئ، يتردّد، ويترك قطارًا يرحل وقلبه ما يزال في يده.</p>
-            <p class="quote__en" dir="ltr" lang="en">“Haruto is not a hero. He does not save the world, and he does not win with courage in one great moment. He is quiet, he hesitates, and he lets a train leave with his heart still on the platform.”</p>
             <footer>من المقدمة</footer>
           </blockquote>
           <blockquote class="quote">
             <p>قلتِ لي أن أكفّ عن هذا العبث. وكنتِ محقّة. شكرًا لك.</p>
-            <p class="quote__en" dir="ltr" lang="en">“You told me to stop this nonsense. And you were right. Thank you.”</p>
             <footer>الإهداء — هاروتو</footer>
           </blockquote>
         </div>
@@ -282,7 +258,6 @@
         <h4>الموقع</h4>
         <ul>
           <li><a href="library.html">المكتبة</a></li>
-          <li><a href="characters.html">الشخصيات</a></li>
           <li><a href="about.html">عن المؤلف</a></li>
           <li><a href="reader.html?book=hayth">القارئ</a></li>
         </ul>
@@ -296,6 +271,5 @@
 </footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/i18n.js"></script>
 </body>
 </html>

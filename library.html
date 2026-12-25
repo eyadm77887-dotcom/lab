@@ -17,6 +17,8 @@
 </head>
 <body>
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
@@ -28,11 +30,8 @@
       <a class="nav__link" href="index.html#worlds">العوالم</a>
       <a class="nav__link" href="library.html" aria-current="page">المكتبة</a>
       <a class="nav__link" href="about.html">عن المؤلف</a>
-      <a class="nav__link" href="quiz.html">أي رواية أبدأ؟</a>
-      <a class="nav__link" href="characters.html">الشخصيات</a>
     </nav>
     <div class="nav__actions">
-      <button class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
       <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
       <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -42,18 +41,13 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__head">
     <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button class="lang-btn lang-btn--wide" data-lang-toggle aria-label="Switch to English"><span data-lang-label>EN</span></button>
-      <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav class="drawer__list" aria-label="قائمة الجوال">
     <a href="index.html">الرئيسية <span>HOME</span></a>
     <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
     <a href="library.html">المكتبة <span>LIBRARY</span></a>
     <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
-    <a href="quiz.html">أي رواية أبدأ؟ <span>QUIZ</span></a>
-    <a href="characters.html">الشخصيات <span>CHARACTERS</span></a>
   </nav>
 </div>
 <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
@@ -90,7 +84,6 @@
           </div>
           <div class="shelf-row__actions">
             <a class="btn btn--gold btn--sm" href="reader.html?book=hayth" data-continue="hayth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ</a>
-            <a class="btn btn--quiet btn--sm" href="reader.html?book=hayth&page=9">اقرأ أول فصل</a>
             <a class="btn btn--quiet btn--sm" href="world-hayth.html">العالم</a>
           </div>
         </article>
@@ -106,7 +99,6 @@
           </div>
           <div class="shelf-row__actions">
             <a class="btn btn--gold btn--sm" href="reader.html?book=lost" data-continue="lost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ</a>
-            <a class="btn btn--quiet btn--sm" href="reader.html?book=lost&page=8">اقرأ أول فصل</a>
             <a class="btn btn--quiet btn--sm" href="world-lost.html">العالم</a>
           </div>
         </article>
@@ -122,7 +114,6 @@
           </div>
           <div class="shelf-row__actions">
             <a class="btn btn--gold btn--sm" href="reader.html?book=matha" data-continue="matha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ</a>
-            <a class="btn btn--quiet btn--sm" href="reader.html?book=matha&page=8">اقرأ أول فصل</a>
             <a class="btn btn--quiet btn--sm" href="world-matha.html">العالم</a>
           </div>
         </article>
@@ -150,7 +141,6 @@
         <h4>الموقع</h4>
         <ul>
           <li><a href="library.html">المكتبة</a></li>
-          <li><a href="characters.html">الشخصيات</a></li>
           <li><a href="about.html">عن المؤلف</a></li>
           <li><a href="reader.html?book=hayth">القارئ</a></li>
         </ul>
@@ -164,7 +154,6 @@
 </footer>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/i18n.js"></script>
 </body>
 </html>
 <script>
@@ -177,9 +166,8 @@ document.addEventListener("DOMContentLoaded", function(){
     var btn = document.querySelector('[data-continue="'+b.id+'"]');
     if (bar) bar.style.width = p.pct + "%";
     if (pct) pct.textContent = p.pct + "%";
-    var T = window.EYADi18n ? window.EYADi18n.t : function(x){return x;};
-    if (lab) lab.textContent = p.page ? (T("توقفت عند صفحة") + " " + p.page + " / " + b.pages) : T("لم تبدأ بعد");
-    if (btn && p.page) { var T = window.EYADi18n ? window.EYADi18n.t : function(x){return x;}; btn.innerHTML = btn.innerHTML.replace(T("اقرأ"), T("أكمل")); btn.href = "reader.html?book=" + b.id + "&page=" + p.page; }
+    if (lab) lab.textContent = p.page ? ("توقفت عند صفحة " + p.page + " من " + b.pages) : "لم تبدأ بعد";
+    if (btn && p.page) { btn.innerHTML = btn.innerHTML.replace("اقرأ", "أكمل"); btn.href = "reader.html?book=" + b.id + "&page=" + p.page; }
   });
 });
 </script>

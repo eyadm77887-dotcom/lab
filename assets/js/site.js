@@ -8,8 +8,6 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const T = s => (window.EYADi18n ? window.EYADi18n.t(s) : s);
-  const LB = b => (window.EYADi18n ? window.EYADi18n.book(b) : b);
 
   /* ---------------- storage helpers ---------------- */
   const store = {
@@ -53,7 +51,7 @@
     function syncThemeIcon() {
       const light = root.getAttribute("data-theme") === "light";
       $$("[data-theme-toggle]").forEach(b => {
-        b.setAttribute("aria-label", T(light ? "التبديل إلى الوضع الليلي" : "التبديل إلى الوضع النهاري"));
+        b.setAttribute("aria-label", light ? "التبديل إلى الوضع الليلي" : "التبديل إلى الوضع النهاري");
         b.innerHTML = light
           ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'
           : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>';
@@ -88,17 +86,12 @@
   function buildIndex() {
     const idx = [];
     D.books.forEach(b => {
-      const lb = LB(b);
-      idx.push({ t: lb.title, s: lb.genre + " — " + lb.tagline, u: b.world, k: T("عالم") });
-      idx.push({ t: T("اقرأ") + " " + lb.title, s: T("القارئ") + " — " + b.pages + " " + T("صفحة"), u: "reader.html?book=" + b.id, k: T("قراءة") });
-      b.characters.forEach(c => idx.push({ t: c.name, s: c.role + " — " + c.desc, u: b.world + "#characters", k: T("شخصية") }));
-      b.quotes.forEach(q => idx.push({ t: q.text.slice(0, 90), s: q.ref + " — " + lb.title, u: b.world + "#quotes", k: T("اقتباس") }));
-      b.chapters.forEach(c => idx.push({ t: c.title, s: T("فصل") + " " + c.n + " — " + lb.title, u: "reader.html?book=" + b.id + "&page=" + c.page, k: T("فصل") }));
+      idx.push({ t: b.title, s: b.genre + " — " + b.tagline, u: b.world, k: "عالم" });
+      idx.push({ t: "اقرأ " + b.title, s: "القارئ — " + b.pages + " صفحة", u: "reader.html?book=" + b.id, k: "قراءة" });
+      b.characters.forEach(c => idx.push({ t: c.name, s: c.role + " — " + c.desc, u: b.world + "#characters", k: "شخصية" }));
+      b.quotes.forEach(q => idx.push({ t: q.text.slice(0, 90), s: q.ref + " — " + b.title, u: b.world + "#quotes", k: "اقتباس" }));
+      b.chapters.forEach(c => idx.push({ t: c.title, s: "فصل " + c.n + " — " + b.title, u: "reader.html?book=" + b.id + "&page=" + c.page, k: "فصل" }));
     });
-    if (window.EYAD_CHARACTERS) {
-      window.EYAD_CHARACTERS.forEach(c => idx.push({ t: c.name, s: c.tag + " — " + c.bookTitle, u: "characters.html#" + c.id, k: T("شخصية") }));
-      idx.push({ t: T("الشخصيات"), s: T("موسوعة الشخصيات"), u: "characters.html", k: T("صفحة") });
-    }
     idx.push({ t: "عن المؤلف", s: D.brand.role + " — سيرة قصيرة وفلسفة إبداعية", u: "about.html", k: "صفحة" });
     idx.push({ t: "المكتبة", s: "كل الأعمال وتقدّم القراءة", u: "library.html", k: "صفحة" });
     idx.push({ t: "الرئيسية", s: D.brand.tagline, u: "index.html", k: "صفحة" });
@@ -122,7 +115,7 @@
         return;
       }
       const hits = index.filter(i => (i.t + " " + i.s).toLowerCase().indexOf(term.toLowerCase()) > -1).slice(0, 24);
-      hint.textContent = hits.length ? hits.length + " " + T("نتيجة") : T("لا شيء يطابق") + " «" + term + "»";
+      hint.textContent = hits.length ? hits.length + " نتيجة" : "لا شيء يطابق «" + term + "»";
       results.innerHTML = hits.map(h =>
         '<a class="sr-item" href="' + h.u + '"><i>' + h.k + '</i><b>' + esc(h.t) + '</b><span>' + esc(h.s) + '</span></a>'
       ).join("");
@@ -180,7 +173,7 @@
         a: Math.random() * .5 + .12
       }));
     }
-    function tick(once) {
+    function tick() {
       if (!visible) { raf = requestAnimationFrame(tick); return; }
       ctx.clearRect(0, 0, w, h);
       for (const d of dots) {
@@ -192,16 +185,15 @@
         ctx.fillStyle = "rgba(214,186,132," + d.a + ")";
         ctx.fill();
       }
-      if (!once) raf = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     }
     document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
-    size(); tick(true); // drawn once, no animation loop
+    size(); tick();
     let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(size, 180); });
   }
 
   /* ---------------- hero parallax ---------------- */
   function initParallax() {
-    return; // motion removed by request: the hero photo stays still
     const bg = $(".hero__bg");
     if (!bg || reduce) return;
     let y = 0, ticking = false;
@@ -226,7 +218,7 @@
       '<div class="awaken__stage">' +
         '<div class="awaken__cover" style="background-image:url(' + book.cover + ')"></div>' +
       '</div>' +
-      '<div class="awaken__label">' + T("ادخل العالم") + '…</div>';
+      '<div class="awaken__label">ادخل العالم…</div>';
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add("is-on"));
     setTimeout(() => { window.location.href = href; }, 840);
@@ -351,11 +343,11 @@
     initNav();
     initSearch();
     initReveal();
+    initParticles();
     initParallax();
     initPortals();
     initTabs();
     initPath();
     const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
-    if (window.EYADi18n) window.EYADi18n.apply();
   });
 })();

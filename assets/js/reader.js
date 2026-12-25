@@ -6,7 +6,6 @@
   const D = window.EYAD;
   const $ = s => document.querySelector(s);
   const store = window.EYADstore;
-  const T = s => (window.EYADi18n ? window.EYADi18n.t(s) : s);
 
   const params = new URLSearchParams(location.search);
   const bookId = params.get("book") || D.books[0].id;
@@ -21,8 +20,8 @@
     tocPanel: $("#toc"), tocList: $("#toc-list")
   };
 
-  el.title.textContent = (window.EYADi18n ? window.EYADi18n.book(book).title : book.title);
-  document.title = book.title + " — " + T("القارئ");
+  el.title.textContent = book.title;
+  document.title = book.title + " — القارئ";
   el.pdf.href = book.pdf;
 
   let pdf = null, pageNum = 1, scale = 1, fitScale = 1, rendering = false, pending = null;
@@ -127,7 +126,7 @@
     const cur = store.get("eyad.read." + book.id, {});
     const isOn = cur.bookmark === pageNum;
     store.set("eyad.read." + book.id, Object.assign(cur, { page: pageNum, bookmark: isOn ? null : pageNum }));
-    window.EYADtoast(isOn ? T("تم إزالة العلامة") : T("تم حفظ علامة عند صفحة") + " " + pageNum);
+    window.EYADtoast(isOn ? "تم إزالة العلامة" : "تم حفظ علامة عند صفحة " + pageNum);
     el.bm.classList.toggle("is-on", !isOn);
     render(pageNum);
   });
@@ -169,7 +168,7 @@
 
   /* ---------- boot ---------- */
   function boot() {
-    if (!window.pdfjsLib) return fail(T("تعذّر تحميل محرّك القراءة."), T("يمكنك فتح ملف الكتاب مباشرة من الزر أعلى الصفحة."));
+    if (!window.pdfjsLib) return fail("تعذّر تحميل محرّك القراءة.", "يمكنك فتح ملف الكتاب مباشرة من الزر أعلى الصفحة.");
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/vendor/pdf.worker.min.js";
     window.pdfjsLib.getDocument({
       url: book.pdf,
@@ -185,15 +184,15 @@
       render(start);
     }).catch(err => {
       console.error(err);
-      fail(T("تعذّر فتح الملف داخل الصفحة."), T("هذا يحدث عادةً عند فتح الموقع من الملفات مباشرة بدل سيرفر. يمكنك فتح الكتاب من زر PDF أعلى الصفحة."));
+      fail("تعذّر فتح الملف داخل الصفحة.", "هذا يحدث عادةً عند فتح الموقع من الملفات مباشرة بدل سيرفر. يمكنك فتح الكتاب من زر PDF أعلى الصفحة.");
     });
   }
 
   function fail(title, msg) {
     showStatus(title, msg,
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px">' +
-      '<a class="btn btn--gold" href="' + book.pdf + '" target="_blank" rel="noopener">' + T("فتح ملف PDF") + '</a>' +
-      '<a class="btn btn--ghost" href="library.html">' + T("المكتبة") + '</a></div>');
+      '<a class="btn btn--gold" href="' + book.pdf + '" target="_blank" rel="noopener">فتح ملف PDF</a>' +
+      '<a class="btn btn--ghost" href="library.html">المكتبة</a></div>');
   }
 
   document.addEventListener("DOMContentLoaded", boot);
