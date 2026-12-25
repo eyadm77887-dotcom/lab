@@ -272,7 +272,7 @@
     /* تحميل الشخصية اللي قبل واللي بعد قبل ما تتطلب */
     preloadNeighbours(c);
     var st0 = ROOT.querySelector(".arch-stage");
-    if (st0) st0.style.setProperty("--art-img", 'url("/' + c.image + '")');
+    if (st0) st0.style.setProperty("--art-img", 'url("' + artAbs(c) + '")');
     document.body.classList.add("arch-roster-on");
     document.title = c.name + " — " + novel.title;
     window.scrollTo(0, 0);
@@ -284,6 +284,8 @@
   function faceXlOf(c) { return c.image.replace(/\.jpg$/, "-face-xl.jpg"); }
   function xlOf(c) { return c.image.replace(/\.jpg$/, "-xl.jpg"); }
   function thumb2xOf(c) { return c.thumb.replace(/\.jpg$/, "2x.jpg"); }
+  /* رابط مطلق للصورة: الخلفيات المحيطية بتتحل نسبةً لملف الـCSS، فالرابط النسبي بيتضاعف */
+  function artAbs(c) { try { return new URL(c.image, document.baseURI).href; } catch (e) { return c.image; } }
   function portraitSet(c) { return c.imageSmall + " 420w, " + c.image + " 900w, " + xlOf(c) + " 1086w"; }
   function faceSet(c) { return faceOf(c) + " 480w, " + faceXlOf(c) + " 1086w"; }
   function artSet(c) { return mqShort.matches ? faceSet(c) : portraitSet(c); }
@@ -329,7 +331,7 @@
     if (!stage) return;
     var token = ++swapToken;
     stage.style.setProperty("--cc", c.color);
-    stage.style.setProperty("--art-img", 'url("' + c.image + '")');
+    stage.style.setProperty("--art-img", 'url("' + artAbs(c) + '")');
     var img = stage.querySelector(".arch-stage__art img");
     var emblem = stage.querySelector(".arch-stage__emblem");
     var next = new Image();
@@ -415,7 +417,7 @@
 
     ROOT.innerHTML =
       '<article class="arch-profile" style="--cc:' + c.color + '">' +
-        '<header class="arch-hero" style="--hero-img:url(&quot;' + c.image + '&quot;)">' +
+        '<header class="arch-hero" style="--hero-img:url(&quot;' + artAbs(c) + '&quot;)">' +
           '<img class="arch-hero__bg" data-cid="' + c.id + '" src="' + artSrc(c) + '" srcset="' + artSet(c) + '"' +
             ' sizes="(max-width: 899px) 100vw, 62vw"' + artDims(c) +
             ' alt="بورتريه ' + esc(c.name) + '" fetchpriority="high" decoding="async">' +
