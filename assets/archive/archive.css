@@ -805,3 +805,177 @@ body.arch .drawer__list { overflow-y: auto; overscroll-behavior: contain; }
   .arch-chip__ph { width: 46px; height: 46px; }
   .arch-chip__n { font-size: .56rem; }
 }
+
+
+/* =====================================================================
+   شاشة اختيار الشخصيات — النسخة السينمائية (arch-cast)
+   ===================================================================== */
+body.arch-page.arch-cast-on .nav,
+body.arch-page.arch-cast-on .arch-bar { display: none !important; }
+body.arch-page.arch-cast-on { background: #05070C; }
+
+.arch-cast {
+  --th-bg: #06080D; --th-bg2: #0E1526; --th-ring: #D9BC7E; --th-accent: #C9A227;
+  position: relative; isolation: isolate;
+  min-height: 100svh; width: 100%; max-width: 100vw;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  color: #F3ECE2; overflow: hidden;
+  background:
+    radial-gradient(120% 62% at 50% 6%, var(--th-bg2) 0%, var(--th-bg) 52%, #05070C 100%);
+  animation: archCastIn .5s ease both;
+}
+@keyframes archCastIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+.arch-cast__sky { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(58% 34% at 50% 20%, color-mix(in srgb, var(--th-accent) 30%, transparent) 0%, transparent 72%),
+    radial-gradient(42% 26% at 8% 4%, color-mix(in srgb, var(--th-accent) 16%, transparent) 0%, transparent 70%),
+    radial-gradient(46% 30% at 96% 30%, color-mix(in srgb, var(--th-ring) 12%, transparent) 0%, transparent 72%);
+  opacity: .95;
+}
+.arch-cast__dust { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.arch-cast__dust i { position: absolute; display: block; border-radius: 50%;
+  background: var(--th-ring); opacity: .35; animation: archDust 12s linear infinite; }
+@keyframes archDust {
+  0% { transform: translate3d(0, 10px, 0) scale(.7); opacity: 0; }
+  22% { opacity: .45; }
+  100% { transform: translate3d(0, -46px, 0) scale(1.05); opacity: 0; }
+}
+
+/* ---------- الهيدر الصغير ---------- */
+.arch-cast__top { position: relative; z-index: 4; display: flex; align-items: center; gap: 8px;
+  height: 44px; padding-inline: 14px; }
+.arch-cast__brand { font-family: var(--font-brand, var(--font-body)); font-size: .95rem; letter-spacing: .04em;
+  color: #F3ECE2; text-decoration: none; }
+.arch-cast__novelbtn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+  border-radius: 999px; border: 1px solid color-mix(in srgb, var(--th-ring) 34%, transparent);
+  background: color-mix(in srgb, var(--th-accent) 14%, transparent); color: #F6EFE5;
+  font-family: var(--font-body); font-size: .8rem; line-height: 1; }
+.arch-cast__novelbtn svg { opacity: .75; }
+.arch-cast__tools { display: flex; gap: 2px; margin-inline-start: auto; }
+.arch-cast__ico { width: 36px; height: 36px; display: grid; place-items: center; border: 0;
+  background: none; color: #EDE6DA; opacity: .82; }
+.arch-cast__ico:active { opacity: 1; transform: scale(.94); }
+
+/* ---------- البورتريه ---------- */
+.arch-cast__hero { position: relative; z-index: 2; display: grid; place-items: center; min-height: 0; padding: 6px 0 0; }
+.arch-cast__frame { position: relative; width: min(76vw, 43svh, 350px); aspect-ratio: 1 / 1; }
+.arch-cast .arch-stage__art.arch-cast__art { position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: 50%; overflow: hidden; min-height: 0;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--th-ring) 26%, transparent),
+              0 10px 34px -26px color-mix(in srgb, var(--th-accent) 55%, transparent); }
+.arch-cast .arch-stage__art.arch-cast__art::before,
+.arch-cast .arch-stage__art.arch-cast__art::after { content: none; }
+.arch-cast .arch-cast__art img[width][height] { position: static; inset: auto; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top; display: block; opacity: 0; transform: scale(1.04);
+  transition: opacity .45s ease, transform .6s ease; }
+.arch-cast .arch-cast__art img[width][height].is-on,
+.arch-cast .arch-cast__art img[width][height].is-first { opacity: 1; transform: none; }
+.arch-cast__ring { position: absolute; inset: -11px; width: auto; height: auto;
+  color: var(--th-ring); pointer-events: none; animation: archRingSpin 18s linear infinite;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--th-accent) 55%, transparent)); }
+.arch-cast__ring circle { fill: none; stroke: currentColor; stroke-width: .55; stroke-linecap: round;
+  stroke-dasharray: 92 214; }
+.arch-cast__ring--b { inset: -21px; opacity: .28; animation-duration: 32s; animation-direction: reverse;
+  filter: none; }
+.arch-cast__ring--b circle { stroke-width: .4; stroke-dasharray: 40 260; }
+@keyframes archRingSpin { to { transform: rotate(360deg); } }
+.arch-cast .arch-stage__emblem.arch-cast__emblem { position: absolute; top: -6px; inset-inline-start: -4px;
+  width: 34px; height: 34px; margin: 0; display: grid; place-items: center; border-radius: 50%;
+  font-family: var(--font-body); font-size: .95rem; color: var(--th-ring);
+  background: color-mix(in srgb, var(--th-bg) 88%, #000);
+  border: 1px solid color-mix(in srgb, var(--th-ring) 40%, transparent);
+  box-shadow: 0 0 18px -6px var(--th-accent); }
+
+/* ---------- الاسم والمعلومات ---------- */
+.arch-cast__meta { position: relative; z-index: 3; text-align: center; padding: 8px 20px 0; }
+.arch-cast .arch-stage__name.arch-cast__name { margin: 0; font-family: var(--font-body);
+  font-size: clamp(1.7rem, 7.6vw, 2.5rem); line-height: 1.12; letter-spacing: 0;
+  animation: archNameIn .5s ease both; }
+@keyframes archNameIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.arch-cast .arch-stage__role.arch-cast__sub { margin: 5px 0 0; font-family: var(--font-body);
+  font-size: .84rem; color: color-mix(in srgb, #F3ECE2 66%, transparent); }
+.arch-cast__tag { margin: 7px auto 0; max-width: 32ch; font-family: var(--font-body);
+  font-size: .8rem; line-height: 1.55; color: color-mix(in srgb, #F3ECE2 52%, transparent); }
+.arch-cast__go { margin-top: 11px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 26px; border-radius: 999px; font-family: var(--font-body); font-size: .92rem;
+  color: #F8F1E6; border: 1px solid color-mix(in srgb, var(--th-ring) 66%, transparent);
+  background: color-mix(in srgb, var(--th-accent) 12%, transparent);
+  box-shadow: 0 0 26px -8px color-mix(in srgb, var(--th-accent) 90%, transparent),
+              inset 0 1px 0 color-mix(in srgb, #fff 12%, transparent);
+  transition: transform .18s ease, box-shadow .25s ease, background .25s ease; }
+.arch-cast__go:active { transform: scale(.97); box-shadow: 0 0 14px -6px var(--th-accent); }
+
+/* ---------- الكاروسيل ---------- */
+.arch-cast__rail { position: relative; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 8px 6px 0; min-width: 0; }
+.arch-cast__arrow { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center;
+  border: 0; background: none; color: color-mix(in srgb, #F3ECE2 60%, transparent); }
+.arch-cast__arrow:disabled { opacity: .25; }
+.arch-cast .arch-roster__strip.arch-cast__strip { flex: 1 1 auto; display: flex; align-items: center; gap: 12px;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; -ms-overflow-style: none; padding: 10px calc(50% - 40px); min-width: 0; max-width: 100%; }
+.arch-cast .arch-cast__strip::-webkit-scrollbar { display: none; }
+.arch-cast .arch-chip.arch-cast__item { flex: 0 0 auto; scroll-snap-align: center; width: 58px; height: 58px;
+  border-radius: 50%; padding: 0; border: 0; background: none; display: grid; place-items: center;
+  transition: width .28s ease, height .28s ease, transform .28s ease; }
+.arch-cast .arch-cast__item .arch-chip__ph { width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--th-ring) 26%, transparent); }
+.arch-cast .arch-cast__item .arch-chip__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.arch-cast .arch-cast__item .arch-chip__n { display: none; }
+.arch-cast .arch-cast__item[aria-current="true"] { width: 74px; height: 74px; transform: translateY(-2px); }
+.arch-cast .arch-cast__item[aria-current="true"] .arch-chip__ph {
+  box-shadow: 0 0 0 2px var(--th-ring), 0 0 24px -4px var(--th-accent); }
+
+/* ---------- الشريط السفلي ---------- */
+.arch-cast__bar { position: relative; z-index: 3; display: flex; justify-content: center; gap: 30px;
+  padding: 6px 12px 2px; }
+.arch-cast__act { display: grid; justify-items: center; gap: 4px; border: 0; background: none;
+  color: color-mix(in srgb, #F3ECE2 72%, transparent); font-family: var(--font-body); font-size: .7rem; }
+.arch-cast__act svg { opacity: .9; }
+.arch-cast__act[aria-pressed="true"] { color: var(--th-ring); }
+
+/* ورق تبديل الرواية */
+.arch-cast__sheet { position: fixed; inset: 0; z-index: 40; display: grid; align-items: end;
+  background: rgba(3, 5, 9, .62); backdrop-filter: blur(6px); }
+.arch-cast__sheet[hidden] { display: none; }
+.arch-cast__sheetbox { background: #0B0F16; border-top: 1px solid color-mix(in srgb, var(--th-ring) 26%, transparent);
+  border-radius: 18px 18px 0 0; padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  display: grid; gap: 8px; animation: archSheetUp .28s ease both; }
+@keyframes archSheetUp { from { transform: translateY(18px); opacity: .6; } to { transform: none; opacity: 1; } }
+.arch-cast__sheetbox h2 { margin: 0 0 4px; font-family: var(--font-body); font-size: .8rem;
+  font-weight: 400; color: color-mix(in srgb, #F3ECE2 55%, transparent); }
+.arch-cast__novelopt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start;
+  padding: 13px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--th-ring) 18%, transparent);
+  background: rgba(255, 255, 255, .02); color: #F3ECE2; font-family: var(--font-body); font-size: .92rem; }
+.arch-cast__novelopt b { font-weight: 400; }
+.arch-cast__novelopt small { color: color-mix(in srgb, #F3ECE2 50%, transparent); font-size: .72rem; }
+.arch-cast__novelopt[aria-current="true"] { border-color: color-mix(in srgb, var(--th-ring) 55%, transparent); }
+
+/* عناصر مساعدة مخفية بتحتاجها السكربتات القديمة */
+.arch-cast__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.arch-cast .arch-stage__desc[hidden], .arch-cast .arch-stage__quote[hidden] { display: none; }
+
+/* تابلت/ديسكتوب: بورتريه يمين والمعلومات شمال */
+@media (min-width: 820px) {
+  .arch-cast { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  .arch-cast__hero { justify-items: center; padding-top: 10px; }
+  .arch-cast__frame { width: min(46vw, 46svh, 420px); }
+  .arch-cast .arch-stage__name.arch-cast__name { font-size: clamp(2.1rem, 3.4vw, 2.8rem); }
+  .arch-cast__tag { font-size: .86rem; }
+}
+@media (min-width: 1100px) {
+  .arch-cast { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto auto;
+    align-items: center; padding-inline: 40px; column-gap: 40px; }
+  .arch-cast__top { grid-column: 1 / -1; }
+  .arch-cast__hero { grid-column: 2; grid-row: 2 / span 2; }
+  .arch-cast__meta { grid-column: 1; grid-row: 2; text-align: start; padding: 0; }
+  .arch-cast__tag { margin-inline: 0; max-width: 40ch; }
+  .arch-cast__rail { grid-column: 1 / -1; grid-row: 3; }
+  .arch-cast__bar { grid-column: 1 / -1; grid-row: 4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-cast, .arch-cast__ring, .arch-cast__dust i, .arch-cast .arch-stage__name.arch-cast__name { animation: none !important; }
+  .arch-cast .arch-roster__strip.arch-cast__strip { scroll-behavior: auto; }
+}
