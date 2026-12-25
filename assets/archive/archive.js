@@ -132,15 +132,22 @@
     var m = DATA.meta;
     var portals = DATA.novels.map(function (n, i) {
       var count = charsOf(n.id).length;
+      var coverBase = "assets/archive/img/cover-" + n.id;
+      var coverSizes = (i === 2 ? "(min-width: 1024px) 168px, (min-width: 720px) 300px, 128px" : "(min-width: 720px) 168px, 128px");
       return '<button class="arch-portal" data-go="#/n/' + n.id + '" style="--pc:' + n.accent + '">' +
-        '<span class="arch-portal__art" data-bg="assets/img/cover-' + n.id + '.jpg"></span>' +
-        '<span class="arch-portal__num">0' + (i + 1) + "</span>" +
-        '<span class="arch-portal__glyph">' + (n.id === "lost" ? "L" : (n.id === "matha" ? "م" : "ح")) + "</span>" +
-        '<h2 class="arch-portal__title' + (n.id === "lost" ? " arch-portal__title--lat" : "") + '">' + esc(n.title) + "</h2>" +
-        '<p class="arch-portal__tag">' + esc(n.genre) + " — " + esc(n.tagline) + "</p>" +
-        '<span class="arch-portal__meta"><span class="arch-portal__count">' + count + " شخصية</span>" +
-        "<span>" + esc(n.chapters.length ? n.chapters.length + " فصلًا" : "") + "</span></span>" +
-        '<span class="arch-portal__go">استكشف الشخصيات <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></span>' +
+        '<span class="arch-portal__cover">' +
+          '<img src="' + coverBase + '-480.jpg" srcset="' + coverBase + '-480.jpg 480w, ' + coverBase + '-900.jpg 900w" ' +
+            'sizes="' + coverSizes + '" alt="غلاف ' + esc(n.title) + '" width="900" height="1350" loading="lazy" decoding="async">' +
+        "</span>" +
+        '<span class="arch-portal__body">' +
+          '<span class="arch-portal__top"><span class="arch-portal__num">0' + (i + 1) + "</span>" +
+            '<span class="arch-portal__glyph" aria-hidden="true">' + (n.id === "lost" ? "L" : (n.id === "matha" ? "م" : "ح")) + "</span></span>" +
+          '<span class="arch-portal__title' + (n.id === "lost" ? " arch-portal__title--lat" : "") + '">' + esc(n.title) + "</span>" +
+          '<span class="arch-portal__tag">' + esc(n.genre) + " — " + esc(n.tagline) + "</span>" +
+          '<span class="arch-portal__meta"><span class="arch-portal__count">' + count + " شخصية</span>" +
+            "<span>" + esc(n.chapters.length ? n.chapters.length + " فصلًا" : "") + "</span></span>" +
+          '<span class="arch-portal__go">استكشف الشخصيات <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></span>' +
+        "</span>" +
         "</button>";
     }).join("");
 
@@ -202,7 +209,7 @@
     var c = byId[charId] && byId[charId].novel === novel.id ? byId[charId] : list[0];
     var chips = list.map(function (x) {
       return '<button class="arch-chip" data-char="' + x.id + '" aria-current="' + (x.id === c.id) + '">' +
-        '<span class="arch-chip__ph"><img src="' + x.thumb + '" alt="" width="78" height="78" loading="lazy" decoding="async"></span>' +
+        '<span class="arch-chip__ph"><img src="' + x.thumb + '" srcset="' + x.thumb + ' 140w, ' + thumb2xOf(x) + ' 280w" sizes="78px" alt="" width="78" height="78" loading="lazy" decoding="async"></span>' +
         '<span class="arch-chip__n">' + esc(x.name) + "</span></button>";
     }).join("");
     var q = c.quotes && c.quotes.length ? c.quotes[0] : null;
@@ -212,9 +219,9 @@
         '<div class="arch-stage__glow" aria-hidden="true"></div>' +
         '<div class="arch-stage__inner">' +
           '<div class="arch-stage__art">' +
-            '<img class="is-on is-first" data-cid="' + c.id + '" src="' + artSrcSmall(c) + '"' +
-              (mqShort.matches ? "" : ' srcset="' + c.imageSmall + ' 420w, ' + c.image + ' 900w" sizes="(max-width: 899px) 100vw, 58vw"') +
-              ' alt="بورتريه ' + esc(c.name) + '" width="900" height="1200" fetchpriority="high" decoding="async">' +
+            '<img class="is-on is-first" data-cid="' + c.id + '" src="' + artSrcSmall(c) + '" srcset="' + artSet(c) + '"' +
+              ' sizes="(max-width: 899px) 100vw, 58vw"' + artDims(c) +
+              ' alt="بورتريه ' + esc(c.name) + '" fetchpriority="high" decoding="async">' +
             '<span class="arch-stage__emblem" aria-hidden="true">' + esc(c.symbol) + "</span>" +
           "</div>" +
           '<div class="arch-stage__info">' +
@@ -265,27 +272,29 @@
     /* تحميل الشخصية اللي قبل واللي بعد قبل ما تتطلب */
     preloadNeighbours(c);
     var st0 = ROOT.querySelector(".arch-stage");
-    if (st0) st0.style.setProperty("--art-img", 'url("' + c.image + '")');
+    if (st0) st0.style.setProperty("--art-img", 'url("/' + c.image + '")');
     document.body.classList.add("arch-roster-on");
     document.title = c.name + " — " + novel.title;
     window.scrollTo(0, 0);
   }
 
-  /* نسخة مقصوصة على الوش (أعلى 60% من البورتريه) للشاشات القصيرة والوضع الأفقي */
+  /* سلّم الصور: 420 / 900 / 1086 للأصل، و480 / 1086 لنسخة الوش، و140 / 280 للثمبنيل */
   var mqShort = window.matchMedia("(max-height: 700px), (min-width: 700px) and (max-width: 899px)");
   function faceOf(c) { return c.image.replace(/\.jpg$/, "-face.jpg"); }
+  function faceXlOf(c) { return c.image.replace(/\.jpg$/, "-face-xl.jpg"); }
+  function xlOf(c) { return c.image.replace(/\.jpg$/, "-xl.jpg"); }
+  function thumb2xOf(c) { return c.thumb.replace(/\.jpg$/, "2x.jpg"); }
+  function portraitSet(c) { return c.imageSmall + " 420w, " + c.image + " 900w, " + xlOf(c) + " 1086w"; }
+  function faceSet(c) { return faceOf(c) + " 480w, " + faceXlOf(c) + " 1086w"; }
+  function artSet(c) { return mqShort.matches ? faceSet(c) : portraitSet(c); }
+  function artDims(c) { return mqShort.matches ? ' width="1086" height="652"' : ' width="900" height="1200"'; }
   function artSrc(c) { return mqShort.matches ? faceOf(c) : c.image; }
   function artSrcSmall(c) { return mqShort.matches ? faceOf(c) : c.imageSmall; }
   function setArtSrc(img, c) {
     if (!img || !c) return;
     img.setAttribute("data-cid", c.id);
-    if (mqShort.matches) {
-      img.removeAttribute("srcset");
-      img.src = faceOf(c);
-    } else {
-      img.srcset = c.imageSmall + " 420w, " + c.image + " 900w";
-      img.src = c.imageSmall;
-    }
+    img.srcset = artSet(c);
+    img.src = mqShort.matches ? faceOf(c) : c.imageSmall;
   }
   function refreshArtSrc() {
     var img = ROOT.querySelector(".arch-stage__art img");
@@ -320,7 +329,7 @@
     if (!stage) return;
     var token = ++swapToken;
     stage.style.setProperty("--cc", c.color);
-    stage.style.setProperty("--art-img", 'url("' + c.image + '")');
+    stage.style.setProperty("--art-img", 'url("/' + c.image + '")');
     var img = stage.querySelector(".arch-stage__art img");
     var emblem = stage.querySelector(".arch-stage__emblem");
     var next = new Image();
@@ -407,7 +416,9 @@
     ROOT.innerHTML =
       '<article class="arch-profile" style="--cc:' + c.color + '">' +
         '<header class="arch-hero" style="--hero-img:url(&quot;/' + c.image + '&quot;)">' +
-          '<img class="arch-hero__bg" data-cid="' + c.id + '" src="' + artSrc(c) + '" alt="بورتريه ' + esc(c.name) + '" width="900" height="1200" fetchpriority="high" decoding="async">' +
+          '<img class="arch-hero__bg" data-cid="' + c.id + '" src="' + artSrc(c) + '" srcset="' + artSet(c) + '"' +
+            ' sizes="(max-width: 899px) 100vw, 62vw"' + artDims(c) +
+            ' alt="بورتريه ' + esc(c.name) + '" fetchpriority="high" decoding="async">' +
           '<div class="arch-hero__body">' +
             '<span class="arch-hero__novel">' + esc(novel.title) + " · " + esc(novel.genre) + "</span>" +
             '<h1 class="arch-hero__name">' + esc(c.name) + "</h1>" +
@@ -650,7 +661,7 @@
           '<circle class="halo" r="' + (rr.out + 14 * S) + '"></circle>' +
           '<circle class="ring" r="' + rr.out + '" stroke="' + c.color + '"></circle>' +
           '<clipPath id="mclip-' + id + '"><circle r="' + rr.img + '"></circle></clipPath>' +
-          '<image href="' + c.thumb + '" x="-' + rr.img + '" y="-' + rr.img + '" width="' + rr.img * 2 + '" height="' + rr.img * 2 +
+          '<image href="' + thumb2xOf(c) + '" x="-' + rr.img + '" y="-' + rr.img + '" width="' + rr.img * 2 + '" height="' + rr.img * 2 +
             '" clip-path="url(#mclip-' + id + ')" preserveAspectRatio="xMidYMin slice"></image>' +
           '<text y="' + (rr.out + 32 * S) + '" style="font-size:' + Math.round((mode === "overview" ? 27 : 30) * S) + 'px">' + esc(c.name) + "</text>" +
         "</g>";
@@ -700,7 +711,7 @@
       }
       panel.hidden = false;
       panel.innerHTML =
-        '<div class="arch-map__phead"><img src="' + c.thumb + '" alt="" width="44" height="44" loading="lazy" decoding="async">' +
+        '<div class="arch-map__phead"><img src="' + thumb2xOf(c) + '" alt="" width="44" height="44" loading="lazy" decoding="async">' +
           "<div><b>" + esc(c.name) + "</b><span>" + esc(c.title || "") + "</span></div></div>" +
         relHtml +
         '<div class="arch-map__pacts">' +
@@ -881,7 +892,7 @@
     grid.innerHTML = list.length
       ? list.map(function (c) {
           return '<button type="button" class="arch-pcard" data-pick="' + c.id + '">' +
-            '<span class="arch-pcard__ph"><img src="' + c.thumb + '" alt="" width="96" height="96" loading="lazy" decoding="async"></span>' +
+            '<span class="arch-pcard__ph"><img src="' + thumb2xOf(c) + '" srcset="' + thumb2xOf(c) + ' 280w, ' + c.imageSmall + ' 420w" sizes="96px" alt="" width="96" height="96" loading="lazy" decoding="async"></span>' +
             '<span class="arch-pcard__n">' + esc(c.name) + "</span>" +
             '<span class="arch-pcard__r">' + esc(c.role || "") + "</span>" +
             '<span class="arch-pcard__nov">' + esc((novelOf(c.novel) || {}).title || "") + "</span></button>";

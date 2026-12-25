@@ -80,31 +80,51 @@
 
 .arch-portals {
   position: relative; display: grid; gap: clamp(14px, 2vw, 22px);
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: 1fr;          /* موبايل: كارت لكل صف */
   max-width: 1240px; margin: 0 auto; width: 100%;
 }
+/* تابلت: عمودين والكارت التالت ياخد الصف كله — مفيش كارت لوحده في نص صف فاضي */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .arch-portals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-portal:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) { .arch-portals { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .arch-portal {
   --pc: #7C86FF;
-  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
-  min-height: clamp(320px, 42vw, 460px);
-  padding: 22px; border-radius: 20px; overflow: hidden;
+  position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px; align-items: start;
+  padding: 16px; border-radius: 18px; overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--pc) 34%, transparent);
   background:
-    radial-gradient(120% 90% at 70% 0%, color-mix(in srgb, var(--pc) 34%, transparent), transparent 62%),
-    linear-gradient(180deg, color-mix(in srgb, var(--pc) 12%, #06080E), #05070C 78%);
+    radial-gradient(120% 90% at 80% 0%, color-mix(in srgb, var(--pc) 26%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--pc) 10%, #080B12), #05070C 82%);
   color: var(--text); text-align: start;
   transition: transform .5s var(--arch-ease), border-color .5s, box-shadow .5s;
   isolation: isolate;
 }
-.arch-portal__art {
-  position: absolute; inset: 0; z-index: -2;
-  background-size: cover; background-position: center 22%;
-  opacity: .5; filter: saturate(.85) contrast(1.05);
-  mask-image: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.25) 55%, transparent 92%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.25) 55%, transparent 92%);
-  transition: opacity .6s var(--arch-ease), transform 1.2s var(--arch-ease);
+/* غلاف الكتاب: عنصر مستقل بنسبته (2:3)، والنص مبيجيش فوقه أبدًا */
+.arch-portal__cover {
+  position: relative; display: block; width: 100%; aspect-ratio: 2 / 3;
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 14px 34px -18px #000, 0 0 0 1px color-mix(in srgb, var(--pc) 30%, #ffffff14);
+  transition: transform .6s var(--arch-ease), box-shadow .6s;
 }
-.arch-portal:hover .arch-portal__art { opacity: .68; transform: scale(1.04); }
+.arch-portal__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arch-portal:hover .arch-portal__cover { transform: translateY(-3px) scale(1.015); }
+.arch-portal__body { display: flex; flex-direction: column; min-width: 0; padding-block: 2px; }
+.arch-portal__top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+@media (min-width: 720px) {
+  .arch-portal { grid-template-columns: 150px minmax(0, 1fr); }
+}
+.arch-portal__go { white-space: nowrap; }
+@media (min-width: 720px) and (max-width: 1023px) {
+  /* الكارت اللي واخد الصف كله على التابلت: غلاف أكبر والمحتوى في النص رأسيًا */
+  .arch-portal:nth-child(3) { grid-template-columns: 200px minmax(0, 1fr); align-items: center; }
+  .arch-portal__go { font-size: .82rem; padding: 9px 14px; }
+  .arch-portal__title { font-size: 1.15rem; }
+  .arch-portal__tag { font-size: .78rem; }
+}
+.arch-portal__art { display: none; }   /* اتشال: الغلاف بقى عنصر مستقل */
 .arch-portal::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
   background: radial-gradient(closest-side at 50% 115%, color-mix(in srgb, var(--pc) 45%, transparent), transparent 70%);
@@ -129,21 +149,22 @@
   outline: none;
 }
 .arch-portal__glyph {
-  position: absolute; inset-inline-end: 18px; top: 16px;
-  font-family: var(--font-lat); font-size: 2.6rem; line-height: 1;
-  color: color-mix(in srgb, var(--pc) 70%, #fff); opacity: .5;
+  font-family: var(--font-lat); font-size: 1.15rem; line-height: 1;
+  color: color-mix(in srgb, var(--pc) 70%, #fff); opacity: .6;
   transition: transform .6s var(--arch-ease), opacity .4s;
 }
-.arch-portal:hover .arch-portal__glyph { transform: rotate(-8deg) scale(1.08); opacity: .85; }
+.arch-portal:hover .arch-portal__glyph { transform: rotate(-8deg) scale(1.08); opacity: .9; }
 .arch-portal__num {
-  position: absolute; inset-inline-start: 20px; top: 20px;
-  font-family: var(--font-lat); font-size: .68rem; letter-spacing: .3em;
-  color: color-mix(in srgb, var(--pc) 75%, #fff); opacity: .8;
+  font-family: var(--font-lat); font-size: .66rem; letter-spacing: .28em;
+  color: color-mix(in srgb, var(--pc) 75%, #fff); opacity: .85;
 }
-.arch-portal__title { font-family: var(--font-body); font-size: clamp(1.35rem, 2.6vw, 1.7rem); margin: 0 0 4px; }
+.arch-portal__title {
+  display: block; font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.2; margin: 0 0 6px;
+}
 .arch-portal__title--lat { font-family: var(--font-lat); direction: ltr; text-align: start; }
-.arch-portal__tag { color: color-mix(in srgb, var(--pc) 55%, #cfd3dc); font-size: .86rem; margin: 0 0 14px; }
-.arch-portal__meta { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .8rem; margin-bottom: 14px; }
+.arch-portal__tag { display: block; color: color-mix(in srgb, var(--pc) 45%, #cfd3dc); font-size: .82rem; line-height: 1.6; margin: 0 0 10px; }
+.arch-portal__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .78rem; margin-bottom: 12px; }
 .arch-portal__count {
   font-family: var(--font-lat); color: color-mix(in srgb, var(--pc) 80%, #fff);
   border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent);
@@ -524,8 +545,8 @@
   .arch-entrance { padding-bottom: 26px; }
   .arch-stage__glow::after { animation: none; opacity: .22; }
   /* تابلت/موبايل: شيل البلور من هيدر الموقع نفسه جوه صفحة الأرشيف بس */
-  body.arch-page header, body.arch-page header * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-  body.arch-page header { background: #070A11 !important; }
+  body.arch-page .nav, body.arch-page .nav * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body.arch-page .nav { background: #070A11 !important; }
   /* شريط الشخصيات ثابت تحت: نسيب مساحة في آخر الصفحة عشان الفوتر مايتغطاش */
   body.arch-roster-on { padding-bottom: 180px; }
   .arch-portal::after { opacity: .22; }
@@ -731,6 +752,18 @@ body.arch .drawer__list { overflow-y: auto; overscroll-behavior: contain; }
   .arch-hero__bg[width][height] {
     inset: 0; width: 100%; height: 100%;
     object-fit: contain; object-position: center top;
+  }
+}
+/* تابلت: سقف لعرض البورتريه المرسوم عشان يفضل بحدّة الأصل (مفيش تكبير للصورة) */
+@media (min-width: 700px) and (max-width: 899px) {
+  .arch-stage__art img[width][height] { max-width: 600px; margin-inline: auto; }
+}
+/* حواف البورتريه بتدوب في الخلفية (مفيش حدود صندوق ظاهرة) */
+@media (max-width: 899px) {
+  .arch-stage__art img[width][height],
+  .arch-hero__bg[width][height] {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
   }
 }
 
