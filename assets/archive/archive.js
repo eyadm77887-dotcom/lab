@@ -247,6 +247,8 @@
       '<section class="arch-stage arch-cast" data-novel="' + novel.id + '"' +
         ' style="--cc:' + c.color + ';--th-bg:' + th.bg + ';--th-bg2:' + th.bg2 + ';--th-ring:' + th.ring + ';--th-accent:' + th.accent + '">' +
         '<div class="arch-cast__sky" aria-hidden="true"></div>' +
+        '<div class="arch-cast__fog" aria-hidden="true"></div>' +
+        '<div class="arch-cast__grain" aria-hidden="true"></div>' +
         '<div class="arch-cast__dust" aria-hidden="true">' + castDust(16) + "</div>" +
 
         '<header class="arch-cast__top">' +
@@ -286,21 +288,21 @@
 
         '<div class="arch-cast__rail">' +
           '<button type="button" class="arch-cast__arrow" data-cast-prev aria-label="الشخصية السابقة">' +
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6l6 6-6 6"/></svg></button>' +
           '<div class="arch-roster__strip arch-cast__strip">' + chips + "</div>" +
           '<button type="button" class="arch-cast__arrow" data-cast-next aria-label="الشخصية التالية">' +
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 6l-6 6 6 6"/></svg></button>' +
         "</div>" +
 
         '<div class="arch-cast__bar">' +
           '<button type="button" class="arch-cast__act" data-fav="' + c.id + '" aria-pressed="' + isFav(c.id) + '">' +
-            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></svg>' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></svg>' +
             (isFav(c.id) ? "في المفضلة" : "المفضلة") + "</button>" +
           '<button type="button" class="arch-cast__act" data-go="#/map/' + novel.id + "/" + c.id + '">' +
-            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.4l3.2 6.8M16.6 7.6l-3 7"/></svg>' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8.4l3.2 6.8M16.6 7.6l-3 7"/></svg>' +
             "خريطة العلاقات</button>" +
           '<button type="button" class="arch-cast__act" data-picker="filter">' +
-            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M7 12h10M10 18h4"/></svg>' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M7 12h10M10 18h4"/></svg>' +
             "تصفية</button>" +
         "</div>" +
 
