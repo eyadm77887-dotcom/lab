@@ -495,6 +495,8 @@
   .arch-hero { height: min(68svh, 720px); }
   /* البورتريه في البروفايل على الديسكتوب: بعرضه الطبيعي على الشمال، والنص على اليمين */
   .arch-hero__bg { left: 0; right: auto; width: auto; height: auto; margin: 0; max-width: 62%; max-height: 100%; object-fit: contain; object-position: left center; }
+  /* على الديسكتوب التعبئة تبقى وهج خفيف مبلور مش وش عملاق ورا الاسم */
+  .arch-hero::before { opacity: .16; filter: blur(34px) saturate(.8) brightness(.6); transform: scale(1.1); }
   .arch-hero__bg { -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%); mask-image: linear-gradient(to right, #000 62%, transparent 100%); }
   .arch-hero__body { max-width: 1200px; margin: 0 auto; }
   .arch-sec { max-width: 1200px; margin: 0 auto; }
@@ -695,15 +697,16 @@
     transform: scale(1.06);
   }
   /* [width][height] في style.css بيحط height:auto لأي صورة بأبعاد — لازم نغلبه */
-  /* كادر على الوش والشعر: الصورة أطول من الصندوق فبيبان أعلاها (الراس كاملة) والباقي بيتقص من تحت */
+  /* البورتريه الكامل جوه الصندوق من غير تكبير ولا قص: الراس والشعر باينين */
   .arch-stage__art img[width][height] {
-    inset: 0 0 auto 0; height: 172%; width: 100%;
-    object-fit: cover; object-position: center top;
+    inset: 0; width: 100%; height: 100%;
+    object-fit: contain; object-position: center top;
   }
 }
 @media (max-width: 699px) {
-  .arch-hero { min-height: 0; height: clamp(260px, 45svh, 520px); }
-  .arch-hero__bg[width][height] { inset: 0 0 auto 0; width: 100%; height: 172%; object-fit: cover; object-position: center top; }
+  /* الـhero بنسبة البورتريه نفسه (3:4) — الصورة كاملة والراس مش مقصوصة والوش مش مكبّر */
+  .arch-hero { min-height: 0; height: auto; aspect-ratio: 3 / 4; max-height: 62svh; }
+  .arch-hero__bg[width][height] { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 }
 
 /* الموبايل: زر «افتح الملف الكامل» يظهر فوق الطية قبل شريط الشخصيات */

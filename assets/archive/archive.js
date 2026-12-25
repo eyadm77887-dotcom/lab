@@ -288,15 +288,16 @@
   function artAbs(c) { try { return new URL(c.image, document.baseURI).href; } catch (e) { return c.image; } }
   function portraitSet(c) { return c.imageSmall + " 420w, " + c.image + " 900w, " + xlOf(c) + " 1086w"; }
   function faceSet(c) { return faceOf(c) + " 480w, " + faceXlOf(c) + " 1086w"; }
-  function artSet(c) { return mqShort.matches ? faceSet(c) : portraitSet(c); }
-  function artDims(c) { return mqShort.matches ? ' width="1086" height="652"' : ' width="900" height="1200"'; }
-  function artSrc(c) { return mqShort.matches ? faceOf(c) : c.image; }
-  function artSrcSmall(c) { return mqShort.matches ? faceOf(c) : c.imageSmall; }
+  /* البروفايل والستيدج بيستخدموا البورتريه الكامل في كل المقاسات — نسخة الوش للثمبنيلز بس */
+  function artSet(c) { return portraitSet(c); }
+  function artDims(c) { return ' width="900" height="1200"'; }
+  function artSrc(c) { return c.image; }
+  function artSrcSmall(c) { return c.imageSmall; }
   function setArtSrc(img, c) {
     if (!img || !c) return;
     img.setAttribute("data-cid", c.id);
     img.srcset = artSet(c);
-    img.src = mqShort.matches ? faceOf(c) : c.imageSmall;
+    img.src = c.imageSmall;
   }
   function refreshArtSrc() {
     var img = ROOT.querySelector(".arch-stage__art img");
